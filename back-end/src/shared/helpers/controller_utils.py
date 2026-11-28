@@ -1,6 +1,7 @@
 from src.shared.helpers.errors.controller_errors import MissingParameters, WrongTypeParameter
 from src.shared.helpers.errors.usecase_errors import InvalidToken
 from src.shared.helpers.token_handler import TokenHandler
+from src.shared.helpers.errors.domain_errors import EntityError
 
 def texto_obrigatorio(data: dict, campo: str) -> str:
     valor = data.get(campo)
@@ -40,3 +41,20 @@ def requester_id_obrigatorio(data: dict) -> int:
         raise InvalidToken()
 
     return TokenHandler.decode(partes[1])
+
+def dict_obrigatorio(data: dict, campo: str) -> dict:
+    valor = data.get(campo)
+    if valor is None:
+        raise MissingParameters(campo)
+    if not isinstance(valor, dict):
+        raise WrongTypeParameter(fieldName=campo, fieldTypeExpected=dict,
+                                 fieldTypeReceived=type(valor))
+    return valor
+
+
+def enum_obrigatorio(data: dict, campo: str, enum_cls):
+    valor = texto_obrigatorio(data, campo)
+    try:
+        return enum_cls(valor)
+    except ValueError:
+        raise EntityError(campo)
