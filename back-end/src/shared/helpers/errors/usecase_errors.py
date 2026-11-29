@@ -28,3 +28,7 @@ class WrongCredentials(BaseError):
 class InvalidToken(BaseError):
     def __init__(self):
         super().__init__("Token inválido ou expirado")
+
+class InvalidTransition(BaseError):
+    def __init__(self, message: str):
+        super().__init__(f"Invalid transition: {message}")

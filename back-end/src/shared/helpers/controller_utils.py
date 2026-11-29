@@ -2,6 +2,7 @@ from src.shared.helpers.errors.controller_errors import MissingParameters, Wrong
 from src.shared.helpers.errors.usecase_errors import InvalidToken
 from src.shared.helpers.token_handler import TokenHandler
 from src.shared.helpers.errors.domain_errors import EntityError
+from typing import Optional
 
 def texto_obrigatorio(data: dict, campo: str) -> str:
     valor = data.get(campo)
@@ -58,3 +59,20 @@ def enum_obrigatorio(data: dict, campo: str, enum_cls):
         return enum_cls(valor)
     except ValueError:
         raise EntityError(campo)
+
+def texto_opcional(data: dict, campo: str) -> Optional[str]:
+    valor = data.get(campo)
+    if valor is None:
+        return None
+    if not isinstance(valor, str):
+        raise WrongTypeParameter(fieldName=campo, fieldTypeExpected=str,
+                                 fieldTypeReceived=type(valor))
+    if valor.strip() == "":
+        raise EntityError(campo)
+    return valor
+
+
+def enum_opcional(data: dict, campo: str, enum_cls):
+    if data.get(campo) is None:
+        return None
+    return enum_obrigatorio(data, campo, enum_cls)
