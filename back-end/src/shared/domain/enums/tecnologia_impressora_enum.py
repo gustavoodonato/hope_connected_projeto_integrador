@@ -3,8 +3,10 @@ from enum import Enum
 class TecnologiaImpressoraEnum(str, Enum):
     FDM = "FDM"
     SLA = "SLA"
-    SLS = "SLS"
     DLP = "DLP"
+    SLS = "SLS"
     DLMS = "DLMS"
-    POLYJET = "PolyJet"
-    EBM = "MJF"
+    POLYJET = "Polyjet"
+    EBM = "EBM"
+    SLM = "SLM"
+    MJF = "MJF"
