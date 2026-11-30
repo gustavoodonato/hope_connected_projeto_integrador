@@ -13,6 +13,8 @@ from src.modules.impressora.app.get_impressora.get_impressora_presenter import g
 from src.modules.impressora.app.update_impressora.update_impressora_presenter import update_impressora_presenter
 from src.modules.impressora.app.delete_impressora.delete_impressora_presenter import delete_impressora_presenter
 
+from src.modules.solicitacao.app.create_solicitacao.create_solicitacao_presenter import create_solicitacao_presenter
+
 app = Flask(__name__)
 app.json.sort_keys = False
 CORS(app)
@@ -29,6 +31,10 @@ app.add_url_rule("/impressoras", "get_all_impressoras", get_all_impressoras_pres
 app.add_url_rule("/impressoras/<impressora_id>", "get_impressora", get_impressora_presenter, methods=["GET"])
 app.add_url_rule("/impressoras/<impressora_id>", "update_impressora", update_impressora_presenter, methods=["PUT", "PATCH"])
 app.add_url_rule("/impressoras/<impressora_id>", "delete_impressora", delete_impressora_presenter, methods=["DELETE"])
+
+
+app.add_url_rule("/solicitacoes", "create_solicitacao", create_solicitacao_presenter, methods=["POST"])
+
 
 if __name__ == "__main__":
     app.run(debug=True)
