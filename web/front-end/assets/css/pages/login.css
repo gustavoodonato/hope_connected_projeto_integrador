@@ -1,0 +1,57 @@
+#login,
+#sobre-nos,
+#suporte {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, var(--vermelho), var(--laranja));
+  background-attachment: fixed;
+  color: white;
+}
+
+.hc-nav .nav-link {
+  color: white;
+  font-size: 1.1rem;
+}
+.hc-nav .nav-link:hover,
+.hc-nav .nav-link:focus-visible {
+  color: white;
+  text-decoration: underline;
+}
+
+.hc-titulo {
+  font-size: clamp(3rem, 6vw, 6rem);
+  line-height: 1.1;
+}
+
+.hc-card-login {
+  max-width: 30rem;
+}
+
+.hc-abas .nav-link {
+  padding: 1rem;
+}
+
+.was-validated .hc-input:valid {
+  border-color: var(--input-borda);
+  background-image: none;
+  padding-right: 1rem;
+}
+
+#campo-tipo-usuario {
+  padding: 1rem;
+  border: 1px solid var(--input-borda);
+  border-radius: 8px;
+  background-color: var(--input-fundo);
+}
+#campo-tipo-usuario:focus {
+  background-color: var(--input-fundo);
+  border-color: var(--laranja);
+  box-shadow: 0 0 0 0.2rem rgba(218, 109, 0, 0.25);
+}
+
+.hc-link {
+  color: var(--laranja);
+  text-decoration: none;
+}
+.hc-link:hover {
+  text-decoration: underline;
+}

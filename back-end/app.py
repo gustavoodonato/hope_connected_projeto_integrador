@@ -1,0 +1,34 @@
+from flask import Flask
+from flask_cors import CORS
+from src.modules.user.app.login.login_presenter import login_presenter
+from src.modules.user.app.create_user.create_user_presenter import create_user_presenter
+from src.modules.user.app.get_user.get_user_presenter import get_user_presenter
+from src.modules.user.app.get_all_users.get_all_users_presenter import get_all_users_presenter
+from src.modules.user.app.update_user.update_user_presenter import update_user_presenter
+from src.modules.user.app.delete_user.delete_user_presenter import delete_user_presenter
+
+from src.modules.impressora.app.create_impressora.create_impressora_presenter import create_impressora_presenter
+from src.modules.impressora.app.get_all_impressora.get_all_impressoras_presenter import get_all_impressoras_presenter
+from src.modules.impressora.app.get_impressora.get_impressora_presenter import get_impressora_presenter
+from src.modules.impressora.app.update_impressora.update_impressora_presenter import update_impressora_presenter
+from src.modules.impressora.app.delete_impressora.delete_impressora_presenter import delete_impressora_presenter
+
+app = Flask(__name__)
+app.json.sort_keys = False
+CORS(app)
+
+app.add_url_rule("/users", "create_user", create_user_presenter, methods=["POST"])
+app.add_url_rule("/users/<user_id>", "get_user", get_user_presenter, methods=["GET"])
+app.add_url_rule("/users", "get_all_users", get_all_users_presenter, methods=["GET"])
+app.add_url_rule("/users/<user_id>", "update_user", update_user_presenter, methods=["PUT", "PATCH"])
+app.add_url_rule("/users/<user_id>", "delete_user", delete_user_presenter, methods=["DELETE"])
+app.add_url_rule("/login", "login", login_presenter, methods=["POST"])
+
+app.add_url_rule("/impressoras", "create_impressora", create_impressora_presenter, methods=["POST"])
+app.add_url_rule("/impressoras", "get_all_impressoras", get_all_impressoras_presenter, methods=["GET"])
+app.add_url_rule("/impressoras/<impressora_id>", "get_impressora", get_impressora_presenter, methods=["GET"])
+app.add_url_rule("/impressoras/<impressora_id>", "update_impressora", update_impressora_presenter, methods=["PUT", "PATCH"])
+app.add_url_rule("/impressoras/<impressora_id>", "delete_impressora", delete_impressora_presenter, methods=["DELETE"])
+
+if __name__ == "__main__":
+    app.run(debug=True)
