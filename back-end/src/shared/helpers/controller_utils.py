@@ -1,3 +1,4 @@
+from src.shared.domain.helpers.external_interfaces.http_models import UploadedFile
 from src.shared.helpers.errors.controller_errors import MissingParameters, WrongTypeParameter
 from src.shared.helpers.errors.usecase_errors import InvalidToken
 from src.shared.helpers.token_handler import TokenHandler
@@ -76,3 +77,17 @@ def enum_opcional(data: dict, campo: str, enum_cls):
     if data.get(campo) is None:
         return None
     return enum_obrigatorio(data, campo, enum_cls)
+
+
+def inteiro_opcional(data: dict, campo: str) -> Optional[int]:
+    if data.get(campo) is None:
+        return None
+    return inteiro_obrigatorio(data, campo)
+
+
+def arquivo_obrigatorio(files: dict, campo: str) -> UploadedFile:
+    """Lê um arquivo enviado em multipart/form-data."""
+    arquivo = files.get(campo) if files else None
+    if arquivo is None or not arquivo.filename:
+        raise MissingParameters(campo)
+    return arquivo

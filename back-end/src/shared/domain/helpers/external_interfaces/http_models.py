@@ -1,17 +1,27 @@
+from dataclasses import dataclass
 from typing import Any, Optional
 from warnings import warn
 
 from src.shared.domain.helpers.external_interfaces.external_interface import IRequest, IResponse
+
+@dataclass(frozen=True)
+class UploadedFile:
+    """Arquivo recebido em uma requisição multipart (independente do framework)."""
+    filename: str
+    content: bytes
+    content_type: Optional[str] = None
+
 
 class HttpRequest(IRequest):
     """Junta body, headers e query_params em um único dicionário `data`.
     Em chaves repetidas, vale a ordem: body < headers < query_params."""
 
     def __init__(self, body: Any = None, headers: Optional[dict] = None,
-                 query_params: Optional[dict] = None):
+                 query_params: Optional[dict] = None, files: Optional[dict] = None):
         self.body = body if body is not None else {}
         self.headers = headers or {}
         self.query_params = query_params or {}
+        self.files = files or {}
 
         data_dict = {}
         if isinstance(self.body, dict):
@@ -36,6 +46,14 @@ class HttpRequest(IRequest):
     @data.setter
     def data(self, value: dict):
         self._data = value
+
+    @property
+    def files(self) -> dict:
+        return self._files
+
+    @files.setter
+    def files(self, value: dict):
+        self._files = value
 
     def __repr__(self):
         return (f"HttpRequest (body={self.body}, headers={self.headers}, "

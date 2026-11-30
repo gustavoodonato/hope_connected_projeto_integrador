@@ -5,6 +5,11 @@ class IRequest(ABC):
     def data(self) -> dict:
         pass
 
+    @property
+    def files(self) -> dict:
+        """Arquivos enviados (multipart), por nome do campo. Vazio se não houver."""
+        return {}
+
 class IResponse(ABC):
 
     @property

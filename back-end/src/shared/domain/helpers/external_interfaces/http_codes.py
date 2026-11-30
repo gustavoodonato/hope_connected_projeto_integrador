@@ -1,10 +1,7 @@
 from typing import Any
-
 from src.shared.domain.helpers.enum.https_status_code_enum import HttpStatusCodeEnum
 from src.shared.domain.helpers.external_interfaces.http_models import HttpResponse
 
-
-# 2xx - Success
 class OK(HttpResponse):
     def __init__(self, body: Any = None) -> None:
         super().__init__(HttpStatusCodeEnum.OK.value, body)
@@ -13,6 +10,15 @@ class OK(HttpResponse):
 class Created(HttpResponse):
     def __init__(self, body: Any = None) -> None:
         super().__init__(HttpStatusCodeEnum.CREATED.value, body)
+
+
+class FileResponse(HttpResponse):
+    def __init__(self, content: bytes, filename: str,
+                 content_type: str = "application/octet-stream") -> None:
+        super().__init__(HttpStatusCodeEnum.OK.value, None)
+        self.content = content
+        self.filename = filename
+        self.content_type = content_type
 
 
 class Accepted(HttpResponse):

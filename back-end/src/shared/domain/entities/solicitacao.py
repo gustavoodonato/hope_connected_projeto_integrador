@@ -5,6 +5,7 @@ from src.shared.domain.enums.status_solicitacao_enum import StatusSolicitacaoEnu
 from src.shared.helpers.errors.domain_errors import EntityError
 from src.shared.domain.entities.arquivo3d import Arquivo3D
 
+
 class Solicitacao(BaseModel):
     model_config = ConfigDict(frozen=True, extra='forbid')
 
@@ -23,17 +24,24 @@ class Solicitacao(BaseModel):
 
     id_usuario_solicitante: int = Field(
         ...,
-        gt=0
+        gt=0,
+        description="Usuário AACD que criou a solicitação"
     )
 
-    id_usuario_destinatario: int = Field(
-        ...,
-        gt=0
+    id_usuario_destinatario: int | None = Field(
+        default=None,
+        gt=0,
+        description="Empresa que aceitou a solicitação (None = ainda aberta)"
     )
 
     nome_peca: str = Field(
         ...,
         max_length=150
+    )
+
+    material_requerido: str = Field(
+        ...,
+        max_length=60
     )
 
     quantidade: int = Field(
@@ -62,7 +70,7 @@ class Solicitacao(BaseModel):
         default_factory=datetime.now
     )
 
-    @field_validator('nome_peca')
+    @field_validator('nome_peca', 'material_requerido')
     @classmethod
     def validar_texto_obrigatorio(cls, v: str) -> str:
         v = v.strip()
