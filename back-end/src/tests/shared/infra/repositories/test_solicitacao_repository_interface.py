@@ -12,7 +12,8 @@ class Test_ISolicitacaoRepository:
         assert ISolicitacaoRepository.__abstractmethods__ == {
             "create_solicitacao",
             "get_solicitacao",
-            "get_solicitacoes_by_usuario_aacd",
+            "get_solicitacoes_by_solicitante",
+            "get_solicitacoes_by_destinatario",
             "get_solicitacoes_abertas",
             "update_solicitacao",
             "delete_solicitacao",

@@ -7,7 +7,6 @@ from src.shared.domain.enums.prioridade_solicitacao_enum import PrioridadeSolici
 from src.shared.domain.enums.status_solicitacao_enum import StatusSolicitacaoEnum
 from src.shared.helpers.errors.domain_errors import EntityError
 
-
 @pytest.fixture
 def arquivo_3d():
     return Arquivo3D(
@@ -17,16 +16,15 @@ def arquivo_3d():
         tamanho_bytes=1024,
     )
 
-
 @pytest.fixture
 def dados_validos(arquivo_3d):
     return dict(
         id_usuario_solicitante=123,
         id_usuario_destinatario=456,
         nome_peca="Prótese de mão",
+        material_requerido="PLA",
         arquivo_3d=arquivo_3d,
     )
-
 
 class Test_Solicitacao:
     def test_solicitacao_creation_success(self, arquivo_3d):
@@ -36,6 +34,7 @@ class Test_Solicitacao:
             id_usuario_solicitante=123,
             id_usuario_destinatario=456,
             nome_peca="Prótese de mão",
+            material_requerido="PETG",
             quantidade=3,
             prioridade=PrioridadeSolicitacaoEnum.ALTA,
             descricao="Prótese para uso diário",
@@ -48,6 +47,7 @@ class Test_Solicitacao:
         assert solicitacao.id_usuario_solicitante == 123
         assert solicitacao.id_usuario_destinatario == 456
         assert solicitacao.nome_peca == "Prótese de mão"
+        assert solicitacao.material_requerido == "PETG"
         assert solicitacao.quantidade == 3
         assert solicitacao.prioridade == PrioridadeSolicitacaoEnum.ALTA
         assert solicitacao.descricao == "Prótese para uso diário"
@@ -56,11 +56,13 @@ class Test_Solicitacao:
         assert solicitacao.data_criacao == data
 
     def test_solicitacao_default_values(self, dados_validos):
+        del dados_validos["id_usuario_destinatario"]
         antes = datetime.now()
         solicitacao = Solicitacao(**dados_validos)
         depois = datetime.now()
 
         assert solicitacao.id == 0
+        assert solicitacao.id_usuario_destinatario is None
         assert solicitacao.quantidade == 1
         assert solicitacao.prioridade == PrioridadeSolicitacaoEnum.MEDIA
         assert solicitacao.descricao is None
@@ -81,11 +83,14 @@ class Test_Solicitacao:
         solicitacao = Solicitacao(**dados_validos)
         assert solicitacao.nome_peca == "Órtese de punho"
 
-    @pytest.mark.parametrize("campo", ["id_usuario_solicitante", "id_usuario_destinatario"])
-    def test_solicitacao_without_user_id(self, dados_validos, campo):
-        del dados_validos[campo]
+    def test_solicitacao_without_solicitante(self, dados_validos):
+        del dados_validos["id_usuario_solicitante"]
         with pytest.raises(EntityError):
             Solicitacao(**dados_validos)
+
+    def test_solicitacao_destinatario_is_optional(self, dados_validos):
+        del dados_validos["id_usuario_destinatario"]
+        assert Solicitacao(**dados_validos).id_usuario_destinatario is None
 
     @pytest.mark.parametrize("campo", ["id_usuario_solicitante", "id_usuario_destinatario"])
     @pytest.mark.parametrize("id_invalido", [0, -1])
@@ -96,6 +101,21 @@ class Test_Solicitacao:
 
     def test_solicitacao_without_nome_peca(self, dados_validos):
         del dados_validos["nome_peca"]
+        with pytest.raises(EntityError):
+            Solicitacao(**dados_validos)
+
+    def test_solicitacao_without_material_requerido(self, dados_validos):
+        del dados_validos["material_requerido"]
+        with pytest.raises(EntityError):
+            Solicitacao(**dados_validos)
+
+    def test_solicitacao_material_requerido_is_stripped(self, dados_validos):
+        dados_validos["material_requerido"] = "  PETG  "
+        assert Solicitacao(**dados_validos).material_requerido == "PETG"
+
+    @pytest.mark.parametrize("material", ["   ", "A" * 61])
+    def test_solicitacao_invalid_material_requerido(self, dados_validos, material):
+        dados_validos["material_requerido"] = material
         with pytest.raises(EntityError):
             Solicitacao(**dados_validos)
 
@@ -135,6 +155,7 @@ class Test_Solicitacao:
             id_usuario_solicitante=123,
             id_usuario_destinatario=456,
             nome_peca="Órtese",
+            material_requerido="PLA",
             arquivo_3d={
                 "nome_original": "ortese.stl",
                 "chave_armazenamento": "solicitacoes/ortese.stl",
@@ -144,6 +165,7 @@ class Test_Solicitacao:
         )
         assert isinstance(solicitacao.arquivo_3d, Arquivo3D)
         assert solicitacao.arquivo_3d.nome_original == "ortese.stl"
+        assert solicitacao.arquivo_3d.extensao == ".stl"
 
     def test_solicitacao_description_too_long(self, dados_validos):
         dados_validos["descricao"] = "A" * 1001
