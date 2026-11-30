@@ -15,6 +15,9 @@ from src.modules.impressora.app.delete_impressora.delete_impressora_presenter im
 
 from src.modules.solicitacao.app.create_solicitacao.create_solicitacao_presenter import create_solicitacao_presenter
 from src.modules.solicitacao.app.get_all_solicitacao.get_all_solicitacoes_presenter import get_all_solicitacoes_presenter
+from src.modules.solicitacao.app.get_solicitacao.get_solicitacao_presenter import get_solicitacao_presenter
+from src.modules.solicitacao.app.update_solicitacao.update_solicitacao_presenter import update_solicitacao_presenter
+from src.modules.solicitacao.app.delete_solicitacao.delete_solicitacao_presenter import delete_solicitacao_presenter
 
 app = Flask(__name__)
 app.json.sort_keys = False
@@ -36,6 +39,9 @@ app.add_url_rule("/impressoras/<impressora_id>", "delete_impressora", delete_imp
 
 app.add_url_rule("/solicitacoes", "create_solicitacao", create_solicitacao_presenter, methods=["POST"])
 app.add_url_rule("/solicitacoes", "get_all_solicitacoes", get_all_solicitacoes_presenter, methods=["GET"])
+app.add_url_rule("/solicitacoes/<solicitacao_id>", "get_solicitacao", get_solicitacao_presenter, methods=["GET"])
+app.add_url_rule("/solicitacoes/<solicitacao_id>", "update_solicitacao", update_solicitacao_presenter, methods=["PUT", "PATCH"])
+app.add_url_rule("/solicitacoes/<solicitacao_id>", "delete_solicitacao", delete_solicitacao_presenter, methods=["DELETE"])
 
 if __name__ == "__main__":
     app.run(debug=True)
