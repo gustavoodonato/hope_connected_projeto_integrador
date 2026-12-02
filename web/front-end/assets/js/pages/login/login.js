@@ -57,13 +57,19 @@
             item.dataset.empresaId = empresa.id;
 
             const nome = document.createElement("strong");
-            nome.textContent = empresa.nome;           // textContent: nunca innerHTML
+            nome.textContent = empresa.nome;
 
             const local = document.createElement("span");
             local.className = "text-body-secondary";
             local.textContent = [empresa.cidade, empresa.estado].filter(Boolean).join(" - ");
 
-            item.append(nome, local);
+            const botao = criarBotaoImpressoras(empresa);     // vem do realizarSolicitacao.js
+
+            const direita = document.createElement("div");
+            direita.className = "d-flex align-items-center gap-3";
+            direita.append(local, botao);
+
+            item.append(nome, direita);
             lista.appendChild(item);
         });
     }
@@ -80,6 +86,7 @@
 
         mostrarTela(tela);
         if (tela === "usuario-solicitante") carregarEmpresas();
+        if (tela === "usuario-empresa") carregarMinhasImpressoras();
     }
 
     // ---------- navegação entre telas sem regra de negócio ----------

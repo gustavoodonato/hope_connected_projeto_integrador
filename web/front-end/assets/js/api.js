@@ -78,6 +78,16 @@ const atualizarUsuario = (id, dados) =>
 const excluirUsuario = (id) =>
     requisitar(`/users/${id}`, { metodo: "DELETE", autenticada: true });
 
+// ---------- rotas de impressoras ----------
+const listarImpressoras = (fornecedorId) =>
+    requisitar(`/impressoras?fornecedor_id=${fornecedorId}`, { autenticada: true });
+
+const listarMinhasImpressoras = () =>
+    requisitar("/impressoras", { autenticada: true });
+
+const atualizarImpressora = (id, dados) =>
+    requisitar(`/impressoras/${id}`, { metodo: "PATCH", dados, autenticada: true });
+
 // ---------- mensagens para a pessoa ----------
 const mensagens = {
     0: "Não foi possível conectar ao servidor.",

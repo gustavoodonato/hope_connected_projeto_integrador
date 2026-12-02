@@ -1,0 +1,116 @@
+(() => {
+    // ajuste aos valores reais do StatusDisponibilidadeEnum do back-end
+    const STATUS_DISPONIVEL = "Disponível";
+    const STATUS_INDISPONIVEL = "Inativa";
+    const STATUS_EM_USO = "Em Uso";
+
+    const lista = () => document.getElementById("lista-minhas-impressoras");
+    const vazio = () => document.getElementById("vazio-minhas-impressoras");
+
+    // monta o card: nome, tecnologia, interruptor e menu "..."
+    function criarCard(impressora) {
+        const item = document.createElement("li");
+        item.className = "card hc-card px-3 py-2 d-flex flex-row align-items-center gap-3";
+        item.dataset.impressoraId = impressora.id;
+
+        const nome = document.createElement("span");
+        nome.className = "flex-grow-1";
+        nome.textContent = `Impressora ${impressora.marca_modelo}`;
+
+        const tecnologia = document.createElement("span");
+        tecnologia.className = "text-body-secondary hc-col-tecnologia";
+        tecnologia.textContent = impressora.tecnologia;
+
+        // interruptor de disponibilidade
+        const wrapper = document.createElement("div");
+        wrapper.className = "form-check form-switch mb-0 hc-switch";
+
+        let controle;
+
+        if (impressora.status_disponibilidade === STATUS_EM_USO) {
+            controle = document.createElement("span");
+            controle.className = "text-danger fw-bold hc-status-em-uso";
+            controle.textContent = "Em Uso";
+        } else {
+            controle = document.createElement("div");
+            controle.className = "form-check form-switch mb-0 hc-switch";
+
+            const interruptor = document.createElement("input");
+            interruptor.type = "checkbox";
+            interruptor.className = "form-check-input";
+            interruptor.role = "switch";
+            interruptor.checked = impressora.status_disponibilidade === STATUS_DISPONIVEL;
+            interruptor.setAttribute("aria-label", "Impressora disponível");
+            interruptor.addEventListener("change", () => alternarDisponibilidade(impressora, interruptor));
+
+            controle.appendChild(interruptor);
+        }
+
+        // botão "..." (por enquanto sem ação)
+        const mais = document.createElement("button");
+        mais.type = "button";
+        mais.className = "btn btn-link text-dark p-0";
+        mais.setAttribute("aria-label", "Mais opções");
+        const icone = document.createElement("i");
+        icone.className = "bi bi-three-dots";
+        mais.appendChild(icone);
+
+        item.append(nome, tecnologia, controle, mais);
+        return item;
+    }
+
+// usa a mensagem do back-end; se não houver, cai na mensagem padrão por status
+    function mensagemDoBackend(resultado) {
+        const corpo = resultado.corpo;
+        const texto = typeof corpo === "string" ? corpo : corpo && (corpo.message || corpo.error);
+        return texto || mensagemDeErro(resultado);
+    }
+
+    // liga/desliga a disponibilidade; se o back-end recusar, volta ao estado anterior
+    async function alternarDisponibilidade(impressora, interruptor) {
+        const novo = interruptor.checked ? STATUS_DISPONIVEL : STATUS_INDISPONIVEL;
+        interruptor.disabled = true;
+
+        const resultado = await atualizarImpressora(impressora.id, { status_disponibilidade: novo });
+
+        if (resultado.ok) {
+            impressora.status_disponibilidade = novo;
+        } else {
+            interruptor.checked = !interruptor.checked;
+            alert(mensagemDoBackend(resultado));
+            console.error("Erro ao atualizar impressora:", resultado.status, resultado.corpo);
+        }
+        interruptor.disabled = false;
+    }
+
+    // busca as impressoras da empresa logada e desenha a lista
+    async function carregarMinhasImpressoras() {
+        const ul = lista();
+        const aviso = vazio();
+        if (!ul || !aviso) return;
+
+        ul.replaceChildren();
+        aviso.classList.add("d-none");
+
+        const resultado = await listarMinhasImpressoras();
+
+        if (!resultado.ok) {
+            aviso.textContent = mensagemDoBackend(resultado);
+            aviso.classList.remove("d-none");
+            return;
+        }
+
+        const impressoras = resultado.corpo.impressoras || [];
+
+        aviso.textContent = "Nenhuma impressora cadastrada ainda.";
+        aviso.classList.toggle("d-none", impressoras.length > 0);
+
+        impressoras.forEach((impressora) => ul.appendChild(criarCard(impressora)));
+    }
+
+    // recarrega sempre que a aba "Minhas Impressoras" for exibida
+    const aba = document.getElementById("aba-impressoras");
+    if (aba) aba.addEventListener("shown.bs.tab", carregarMinhasImpressoras);
+
+    window.carregarMinhasImpressoras = carregarMinhasImpressoras;
+})();
