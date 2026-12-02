@@ -23,6 +23,7 @@
     <link rel="stylesheet" href="../front-end/assets/css/pages/sobre-nos.css">
     <link rel="stylesheet" href="../front-end/assets/css/pages/suporte.css">
     <link rel="stylesheet" href="../front-end/assets/css/global/tabela-solicitacoes.css">
+    <link rel="stylesheet" href="../front-end/assets/css/pages/perfil.css">
 
     <!-- CSS dos components -->
     <link rel="stylesheet" href="../front-end/assets/js/components/navbar/navbar.css">
@@ -205,66 +206,86 @@
         </main>
     </div>
 
-    <!-- tela suporte -->
-    <div id="suporte" class="tela d-none">
-        <main>
-            <hc-navbar></hc-navbar>
-            <div class="container-fluid px-5 px-md-4 pb-4">
-                <div class="row">
-                    <div class="col-12">
-                        <div class="text-center mb-4">
-                            <h1 class="fw-bold mb-4">Suporte</h1>
-                        </div>
-                        <section class="card hc-card hc-sombra p-3 p-md-4">
-                            <form novalidate>
-                                <div class="mb-2">
-                                    <label for="campo-email-suporte" class="form-label">E-mail para contato:</label>
-                                </div>
-                                <div class="mb-3">
-                                    <input type="email" id="campo-email-suporte" placeholder="Digite aqui..." class="form-control hc-input">
-                                </div>
-                                <div class="mb-2">
-                                    <label for="campo-suporte" class="form-label">Categoria para suporte:</label>
-                                </div>
-                                <div class="mb-3">
-                                    <select class="form-select hc-input" id="campo-suporte" required>
-                                        <option value="" selected disabled>Tipo</option>
-                                        <option value="login">Login</option>
-                                        <option value="adicao-impressora">Adição de impressora</option>
-                                        <option value="envio-de-solicitacao">Envio de solicitação</option>
-                                        <option value="bug-visual">Bug/Falha visual</option>
-                                        <option value="outra">Outra</option>
-                                    </select>
-                                </div>
-                                <div class="mb-2">
-                                    <label for="campo-descricao-suporte" class="form-label">Descrição do problema</label>
-                                </div>
-                                <div class="mb-3">
-                                    <textarea class="form-control hc-input" id="campo-descricao-suporte" rows="5"
-                                              placeholder="Digite aqui..."></textarea>
-                                </div>
-                                <div class="mb-3">
-                                    <button type="submit" class="btn hc-btn w-100 py-3 mt-2">Enviar</button>
-                                </div>
-                            </form>
-                        </section>
-                    </div>
-                </div>
-            </div>
-        </main>
-    </div>
-
-    <!-- tela perfil user -->
+    <!-- tela de perfil de user -->
     <div id="perfil" class="tela d-none d-flex flex-column flex-sm-row min-vh-100">
         <hc-sidebar></hc-sidebar>
+
         <main class="flex-grow-1 p-3 p-md-4 hc-conteudo">
-            <section class="card hc-card hc-sombra p-3 p-md-4 mb-4">
-                <p class="text-center text-body-secondary py-4 mb-0" id="">
-                    Donato não fez essa página ;-;
+            <section class="card hc-card hc-sombra p-3 p-md-4">
+                <h1 class="titulo-perfil fs-1 fw-bold">Seu Perfil</h1>
+                <p class="text-body-secondary mb-3">
+                    Aqui, você pode visualizar suas informações e alterá-las quando quiser!
                 </p>
+
+                <div class="mb-3 fs-5">
+                    <label id="info-perfil" class="fs-4 fw-bold">Nome de usuário</label>
+                    <p class="text-body-secondary"></p>
+                </div>
+
+                <div class="mb-3 fs-5">
+                    <label id="info-perfil" class="fs-4 fw-bold">E-mail</label>
+                    <p></p>
+                </div>
+
+                <button type="button" class="btn hc-btn px-3 align-self-end"
+                    data-bs-toggle="modal" data-bs-target="#modal-atualizar-informacoes">
+                    Atualizar Informações
+                </button>
             </section>
         </main>
     </div>
+
+    <div class="modal fade" id="modal-atualizar-informacoes" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content hc-card">
+                
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Atualizar Informações</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+
+                <div class="modal-body">
+                    <form id="modal-atualizar-perfil" class="row g-3" novalidate>
+                        <div class="col-12">
+                            <label for="campo-nome" class="form-label">Nome</label>
+                            <input type="text" class="form-control hc-input" id="campo-nome"
+                                placeholder="Digite aqui...">
+                            <div class="invalid-feedback">Informe o nome.</div>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="campo-email" class="form-label">E-mail</label>
+                            <input type="email" class="form-control hc-input" id="campo-email"
+                                placeholder="Digite aqui..." maxlength="60" required>
+                            <div class="invalid-feedback">Informe o e-mail.</div>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="campo-senha" class="form-label">Senha</label>
+                            <input type="password" class="form-control hc-input" id="campo-senha" 
+                                placeholder="Informe a senha...">
+                        </div>
+
+                        <div class="col-12">
+                            <label for="campo-confirmar-senha" class="form-label">Confirmar senha</label>
+                            <input type="password" class="form-control hc-input" id="campo-confirmar-senha" 
+                                placeholder="Informe a senha...">
+                        </div>
+
+                        <div class="col-12 text-end mt-4">
+                            <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">Cancelar</button>
+                            <button type="submit" class="btn hc-btn py-2 px-4">
+                                <i class="bi bi-check-lg"></i> Atualizar
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
 
     <!-- tela user empresa  -->
     <div id="usuario-empresa" class="tela d-none d-flex flex-column flex-sm-row min-vh-100">
