@@ -1,0 +1,15 @@
+# Dependências do back-end do Hope Connected
+# Instalar com:  pip install -r requirements.txt
+
+flask
+flask-cors
+pydantic[email]
+werkzeug
+
+# banco de dados (usados quando STAGE=DEV ou STAGE=PROD)
+mysql-connector-python
+pymongo
+
+# testes
+pytest
+mongomock

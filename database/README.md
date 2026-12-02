@@ -1,13 +1,14 @@
-# Bancos de dados do Hope Connected (rodando na sua máquina)
+# Bancos de dados do Hope Connected
 
 O projeto usa **dois bancos**:
 
 | Banco | O que guarda | Arquivo |
 |---|---|---|
 | **MySQL** (`hope_connected`) | usuários, solicitações, atendimentos e envios | `mysql/01_criar_tabelas.sql` e `mysql/02_dados_exemplo.sql` |
-| **MongoDB** (`hope_connected_nosql`) | impressoras 3D e detalhes de impressão (link do STL e configurações) | `mongodb/hope_connected_nosql.js` |
+| **MongoDB** (`hope_connected_nosql`) | impressoras 3D, configurações de impressão e o contador de ids | `mongodb/hope_connected_nosql.js` |
 
 > As impressoras ficam **só no MongoDB**. Não existe tabela de impressoras no MySQL.
+> O arquivo 3D (STL etc.) fica **em disco** (pasta `ARQUIVOS_DIR` do back-end); no MySQL ficam só os dados dele (nome, extensão, tamanho e o caminho).
 
 ---
 
@@ -49,9 +50,55 @@ Ou, pelo terminal, dentro da pasta `mongodb`:
 mongosh --file hope_connected_nosql.js
 ```
 
-**Conferir:** deve aparecer o banco `hope_connected_nosql` com as coleções `impressoras_3d` (3 documentos) e `detalhes_impressao` (4 documentos). O próprio script imprime essas contagens no final. No fim do arquivo há exemplos de consultas (`find`, `findOne`, `updateOne`) para copiar e testar.
+**Conferir:** deve aparecer o banco `hope_connected_nosql` com `impressoras_3d` (3 documentos), `detalhes_impressao` (4) e `contadores` (1). O próprio script imprime essas contagens no final. No fim do arquivo há exemplos de consultas para copiar e testar.
 
-## 4. Como os dois bancos se ligam
+## 4. Ligar o back-end nos bancos (parar de usar os mocks)
+
+O back-end escolhe de onde vêm os dados pela variável de ambiente **`STAGE`** (arquivo `back-end/src/shared/enviroments.py`):
+
+| `STAGE` | O que as rotas usam |
+|---|---|
+| `TEST` (padrão, se não definir nada) | mocks: os dados ficam só na memória e somem ao reiniciar |
+| `DEV` ou `PROD` | os bancos de verdade: usuários e solicitações no **MySQL**, impressoras no **MongoDB** |
+
+Para usar os bancos:
+
+1. Instale as dependências (dentro da pasta `back-end`):
+   ```
+   pip install -r requirements.txt
+   ```
+2. Defina as variáveis e rode o back-end.
+
+   **Git Bash:**
+   ```
+   export STAGE=DEV
+   export MYSQL_PASSWORD="a-senha-do-seu-mysql"
+   python app.py
+   ```
+   **PowerShell:**
+   ```
+   $env:STAGE = "DEV"
+   $env:MYSQL_PASSWORD = "a-senha-do-seu-mysql"
+   python app.py
+   ```
+
+| Variável | Padrão | Para que serve |
+|---|---|---|
+| `STAGE` | `TEST` | `TEST` usa mocks; `DEV` ou `PROD` usa os bancos |
+| `MYSQL_HOST` | `localhost` | endereço do MySQL |
+| `MYSQL_PORT` | `3306` | porta do MySQL |
+| `MYSQL_USER` | `root` | usuário do MySQL |
+| `MYSQL_PASSWORD` | *(vazio)* | senha do MySQL |
+| `MYSQL_DATABASE` | `hope_connected` | nome do banco MySQL |
+| `MONGO_URI` | `mongodb://localhost:27017` | endereço do MongoDB |
+| `MONGO_DATABASE` | `hope_connected_nosql` | nome do banco MongoDB |
+| `ARQUIVOS_DIR` | `arquivos_3d` | pasta onde ficam os arquivos 3D |
+
+As variáveis valem só para o terminal em que você as definiu. **Não coloque senha no código nem no GitHub.**
+
+Se o `STAGE` for outro valor (por exemplo `PROD2`), o back-end avisa com um erro: só `TEST`, `DEV` e `PROD` existem. Se os bancos estiverem desligados, o erro só aparece na primeira rota que precisar deles.
+
+## 5. Como os dois bancos se ligam
 
 O MongoDB não confere chaves estrangeiras, então a ligação é feita pelos ids, e o **back-end** é quem precisa checar se eles existem.
 
@@ -59,29 +106,37 @@ O MongoDB não confere chaves estrangeiras, então a ligação é feita pelos id
 |---|---|
 | `impressoras_3d.id_usuario_fornecedor` (Mongo) | `usuarios.id` (MySQL) |
 | `detalhes_impressao.id_solicitacao` (Mongo) | `solicitacoes.id` (MySQL) |
-| `atendimentos_solicitacao.id_impressora` (MySQL) | `impressoras_3d._id` (Mongo, texto de 24 caracteres) |
+| `atendimentos_solicitacao.id_impressora` (MySQL) | `impressoras_3d._id` (Mongo, um número) |
 
-Em `atendimentos_solicitacao` fica também uma **cópia das especificações** da impressora (modelo, tecnologia e volume) no momento em que o fornecedor aceita o pedido.
+- O `_id` da impressora no Mongo é um **número**, igual ao `id` da entidade. O próximo número vem da coleção `contadores`, e um número apagado nunca é reaproveitado.
+- Em `atendimentos_solicitacao` fica também uma **cópia das especificações** da impressora (modelo, tecnologia e volume) no momento em que o fornecedor aceita o pedido.
+- A coluna `id_usuario_destinatario` da solicitação diz **qual fornecedor aceitou**; fica vazia (`NULL`) enquanto o pedido está aberto.
 
-## 5. Dados de exemplo
+## 6. Dados de exemplo
 
-- Usuários (mesmos ids do mock do back-end): `123` Murilo (AACD), `456` Lucas e `789` Julio (fornecedores).
+- Usuários (mesmos ids dos mocks): `123` Murilo (AACD), `456` Lucas e `789` Julio (fornecedores).
 - A senha de todos é **`senha123`** (só para desenvolvimento).
 - As solicitações 2 e 4 já têm atendimento, e a 4 tem envio (Correios), para testar a cadeia completa.
+- Os arquivos 3D das solicitações de exemplo **não existem em disco**, então baixar o arquivo delas dá erro. Solicitações novas, criadas pelo site, guardam o arquivo de verdade.
 
-## 6. Começar do zero
+## 7. Testes
 
-Rode os scripts de novo. **Cuidado:** o `01_criar_tabelas.sql` apaga o banco `hope_connected` e o script do Mongo apaga as duas coleções antes de recriar. Tudo que foi cadastrado à mão se perde.
+Na pasta `back-end`:
+```
+python -m pytest src/tests -q
+```
+Os testes dos repositórios do **MySQL** só rodam se você ligar a variável `RUN_DB_TESTS=1` (e definir `MYSQL_PASSWORD`). Eles usam um banco **separado**, o `hope_connected_test`, que é apagado e recriado a cada teste. O seu banco `hope_connected` nunca é tocado.
+```
+RUN_DB_TESTS=1 python -m pytest src/tests -q
+```
+Sem essa variável, esses testes são pulados. Os testes do repositório do MongoDB usam um banco simulado e rodam sempre.
 
-## 7. Dados para conectar o back-end (depois)
+## 8. Começar do zero
 
-- MySQL: `localhost`, porta `3306`, usuário `root` e a senha que você definiu.
-- MongoDB: `mongodb://localhost:27017`, banco `hope_connected_nosql`.
-
-Não coloque senha no código nem no GitHub. Quando ligarem o back-end, guardem esses dados em um arquivo `.env` que esteja no `.gitignore`.
+Rode os scripts de novo. **Cuidado:** o `01_criar_tabelas.sql` apaga o banco `hope_connected` e o script do Mongo apaga as coleções antes de recriar. Tudo que foi cadastrado à mão se perde.
 
 ## Observações
 
-- Os nomes das colunas do MySQL seguem as entidades do back-end (`User` e `Solicitacao`): `nome`, `email`, `senha_hash`, `phone`, `role`, `nome_peca`, `material_requerido`, `quantidade`, `prioridade`, `status` e `data_criacao`.
+- Os nomes das colunas do MySQL seguem as entidades do back-end (`User`, `Solicitacao` e `Arquivo3D`).
 - O volume de impressão está em **milímetros** (`x_mm`, `y_mm`, `z_mm`).
-- Os links de STL do script do Mongo são fictícios (`exemplo.com`).
+- Os repositórios reais ficam em `back-end/src/shared/infra/repositories/`: `user_repository_mysql.py`, `solicitacao_repository_mysql.py` e `impressora_repository_mongo.py`.

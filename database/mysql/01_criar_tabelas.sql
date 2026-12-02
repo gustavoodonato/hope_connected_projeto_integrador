@@ -5,10 +5,13 @@
 -- ATENÇÃO: este script APAGA o banco "hope_connected" (se já existir)
 -- e cria tudo de novo. Use para começar do zero.
 --
--- Os nomes das colunas seguem as entidades do back-end (User e Solicitacao).
+-- Os nomes das colunas seguem as entidades do back-end
+-- (User, Solicitacao e Arquivo3D).
 -- As impressoras NÃO ficam no MySQL: elas ficam no MongoDB
 -- (coleção impressoras_3d). Por isso, em atendimentos_solicitacao,
--- o campo id_impressora guarda o _id do documento do MongoDB (texto).
+-- o campo id_impressora guarda o id (número) da impressora no MongoDB.
+-- O arquivo 3D em si fica em disco (pasta definida por ARQUIVOS_DIR);
+-- aqui ficam só os dados dele.
 -- =====================================================================
 
 SET NAMES utf8mb4;
@@ -49,33 +52,45 @@ CREATE TABLE usuarios (
 
 -- ---------------------------------------------------------------------
 -- 2. solicitacoes  (pedido de uma peça criado pela AACD)
+--    id_usuario_destinatario fica vazio (NULL) enquanto ninguém aceitou.
 -- ---------------------------------------------------------------------
 CREATE TABLE solicitacoes (
-  id                 INT UNSIGNED NOT NULL AUTO_INCREMENT,
-  id_usuario_aacd    INT UNSIGNED NOT NULL,
-  nome_peca          VARCHAR(150) NOT NULL,
-  material_requerido VARCHAR(60)  NOT NULL,
-  quantidade         SMALLINT UNSIGNED NOT NULL DEFAULT 1,
-  prioridade         ENUM('Baixa', 'Média', 'Alta') NOT NULL DEFAULT 'Média',
-  status             ENUM('Aberto', 'Em Produção', 'Concluído', 'Cancelado')
-                     NOT NULL DEFAULT 'Aberto',
-  data_criacao       DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  id                      INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  id_usuario_solicitante  INT UNSIGNED NOT NULL,
+  id_usuario_destinatario INT UNSIGNED NULL,
+  nome_peca               VARCHAR(150) NOT NULL,
+  material_requerido      VARCHAR(60)  NOT NULL,
+  quantidade              INT UNSIGNED NOT NULL DEFAULT 1,
+  prioridade              ENUM('Baixa', 'Média', 'Alta') NOT NULL DEFAULT 'Média',
+  descricao               VARCHAR(1000) NULL,
+
+  -- dados do arquivo 3D (o arquivo fica em disco, não no banco)
+  arquivo_nome_original   VARCHAR(255) NOT NULL,
+  arquivo_chave           VARCHAR(500) NOT NULL,   -- caminho dentro do armazenamento
+  arquivo_extensao        VARCHAR(10)  NOT NULL,   -- ex.: .stl
+  arquivo_tamanho_bytes   INT UNSIGNED NOT NULL,
+
+  status                  ENUM('Aberto', 'Em Produção', 'Concluído', 'Cancelado')
+                          NOT NULL DEFAULT 'Aberto',
+  data_criacao            DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
   PRIMARY KEY (id),
-  CONSTRAINT fk_solicitacoes_usuario
-    FOREIGN KEY (id_usuario_aacd) REFERENCES usuarios (id)
+  CONSTRAINT fk_solicitacoes_solicitante
+    FOREIGN KEY (id_usuario_solicitante) REFERENCES usuarios (id),
+  CONSTRAINT fk_solicitacoes_destinatario
+    FOREIGN KEY (id_usuario_destinatario) REFERENCES usuarios (id)
 ) ENGINE=InnoDB;
 
 -- ---------------------------------------------------------------------
--- 3. atendimentos_solicitacao  (fornecedor que aceitou uma solicitação)
---    Guarda uma cópia das especificações da impressora usada, porque
+-- 3. atendimentos_solicitacao  (qual impressora está produzindo o pedido)
+--    Guarda uma cópia das especificações da impressora, porque
 --    a impressora em si está no MongoDB.
 -- ---------------------------------------------------------------------
 CREATE TABLE atendimentos_solicitacao (
   id                    INT UNSIGNED NOT NULL AUTO_INCREMENT,
   id_solicitacao        INT UNSIGNED NOT NULL,
   id_usuario_fornecedor INT UNSIGNED NOT NULL,
-  id_impressora         VARCHAR(24)  NOT NULL,   -- _id do MongoDB (impressoras_3d)
+  id_impressora         INT UNSIGNED NOT NULL,   -- id da impressora no MongoDB (impressoras_3d)
 
   -- cópia das especificações da impressora no momento do aceite
   marca_modelo          VARCHAR(120) NOT NULL,

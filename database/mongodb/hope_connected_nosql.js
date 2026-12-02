@@ -3,33 +3,36 @@
 // Banco: hope_connected_nosql
 //
 // Coleções:
-//   impressoras_3d    -> as impressoras cadastradas pelos fornecedores
-//   detalhes_impressao -> configurações de impressão e link do arquivo STL
-//                         de cada solicitação
+//   impressoras_3d     -> as impressoras cadastradas pelos fornecedores
+//   detalhes_impressao -> configurações de fatiamento (impressão) de cada
+//                         solicitação. O arquivo 3D em si NÃO fica aqui:
+//                         ele fica em disco e seus dados ficam no MySQL.
+//   contadores         -> guarda o último número usado como id das
+//                         impressoras (o back-end usa esse contador)
 //
 // Como rodar:
 //   - mongosh:  mongosh --file hope_connected_nosql.js
 //   - Compass:  conecte em mongodb://localhost:27017, abra o "MONGOSH"
 //               (parte de baixo da tela), cole o script inteiro e aperte Enter.
 //
-// ATENÇÃO: o script APAGA as duas coleções e cria tudo de novo.
+// ATENÇÃO: o script APAGA as coleções e cria tudo de novo.
 // =====================================================================
 
 db = db.getSiblingDB("hope_connected_nosql");
 
 db.impressoras_3d.drop();
 db.detalhes_impressao.drop();
+db.contadores.drop();
 
 // ---------------------------------------------------------------------
 // 1. impressoras_3d
+//    _id                   = número da impressora (o mesmo "id" do back-end)
 //    id_usuario_fornecedor = id do fornecedor na tabela usuarios (MySQL)
 //    volume_impressao      = tamanho máximo de impressão, em milímetros
-//    Os _id fixos abaixo também aparecem no script SQL de dados de exemplo
-//    (campo id_impressora de atendimentos_solicitacao).
 // ---------------------------------------------------------------------
 db.impressoras_3d.insertMany([
   {
-    _id: ObjectId("665f1c2a8b3e4d0012a00001"),
+    _id: 1,
     id_usuario_fornecedor: 456,
     marca_modelo: "Creality Ender 3 V2",
     tecnologia: "FDM",
@@ -37,7 +40,7 @@ db.impressoras_3d.insertMany([
     status_disponibilidade: "Disponível"
   },
   {
-    _id: ObjectId("665f1c2a8b3e4d0012a00002"),
+    _id: 2,
     id_usuario_fornecedor: 456,
     marca_modelo: "Anycubic Photon Mono X",
     tecnologia: "SLA",
@@ -45,7 +48,7 @@ db.impressoras_3d.insertMany([
     status_disponibilidade: "Em Uso"
   },
   {
-    _id: ObjectId("665f1c2a8b3e4d0012a00003"),
+    _id: 3,
     id_usuario_fornecedor: 789,
     marca_modelo: "Bambu Lab P1S",
     tecnologia: "FDM",
@@ -54,16 +57,16 @@ db.impressoras_3d.insertMany([
   }
 ]);
 
+// O contador começa no último id usado (3): a próxima impressora será a 4.
+db.contadores.insertOne({ _id: "impressoras_3d", seq: 3 });
+
 // ---------------------------------------------------------------------
 // 2. detalhes_impressao
-//    id_solicitacao  = id da solicitação na tabela solicitacoes (MySQL)
-//    url_arquivo_stl = só o LINK do arquivo 3D (o arquivo em si não fica aqui)
-//    Os links abaixo são fictícios, só para exemplo.
+//    id_solicitacao = id da solicitação na tabela solicitacoes (MySQL)
 // ---------------------------------------------------------------------
 db.detalhes_impressao.insertMany([
   {
     id_solicitacao: 1,
-    url_arquivo_stl: "https://exemplo.com/stl/protese-de-mao.stl",
     altura_camada_mm: 0.2,
     densidade_preenchimento_pct: 40,
     temperatura_bico_celsius: 210,
@@ -71,7 +74,6 @@ db.detalhes_impressao.insertMany([
   },
   {
     id_solicitacao: 2,
-    url_arquivo_stl: "https://exemplo.com/stl/ortese-de-punho.stl",
     altura_camada_mm: 0.16,
     densidade_preenchimento_pct: 30,
     temperatura_bico_celsius: 235,
@@ -79,7 +81,6 @@ db.detalhes_impressao.insertMany([
   },
   {
     id_solicitacao: 3,
-    url_arquivo_stl: "https://exemplo.com/stl/suporte-de-dedo.stl",
     altura_camada_mm: 0.28,
     densidade_preenchimento_pct: 20,
     temperatura_bico_celsius: 205,
@@ -87,7 +88,6 @@ db.detalhes_impressao.insertMany([
   },
   {
     id_solicitacao: 4,
-    url_arquivo_stl: "https://exemplo.com/stl/ortese-de-tornozelo.stl",
     altura_camada_mm: 0.2,
     densidade_preenchimento_pct: 25,
     temperatura_bico_celsius: 230,
@@ -97,6 +97,7 @@ db.detalhes_impressao.insertMany([
 
 // Cada solicitação tem no máximo um documento de detalhes
 db.detalhes_impressao.createIndex({ id_solicitacao: 1 }, { unique: true });
+db.impressoras_3d.createIndex({ id_usuario_fornecedor: 1 });
 
 // ---------------------------------------------------------------------
 // Conferência
@@ -104,6 +105,7 @@ db.detalhes_impressao.createIndex({ id_solicitacao: 1 }, { unique: true });
 print("Banco: " + db.getName());
 print("impressoras_3d:     " + db.impressoras_3d.countDocuments({}) + " documentos");
 print("detalhes_impressao: " + db.detalhes_impressao.countDocuments({}) + " documentos");
+print("contadores:         " + db.contadores.countDocuments({}) + " documento");
 
 // ---------------------------------------------------------------------
 // EXEMPLOS DE CONSULTA (copie e cole um por vez no mongosh/Compass)
@@ -117,14 +119,14 @@ print("detalhes_impressao: " + db.detalhes_impressao.countDocuments({}) + " docu
 // Impressoras de um fornecedor (id do MySQL):
 //   db.impressoras_3d.find({ id_usuario_fornecedor: 456 })
 //
-// Uma impressora pelo _id:
-//   db.impressoras_3d.findOne({ _id: ObjectId("665f1c2a8b3e4d0012a00001") })
+// Uma impressora pelo número:
+//   db.impressoras_3d.findOne({ _id: 1 })
 //
 // Detalhes de impressão da solicitação 1:
 //   db.detalhes_impressao.findOne({ id_solicitacao: 1 })
 //
 // Mudar o status de uma impressora:
 //   db.impressoras_3d.updateOne(
-//     { _id: ObjectId("665f1c2a8b3e4d0012a00002") },
+//     { _id: 2 },
 //     { $set: { status_disponibilidade: "Disponível" } }
 //   )
