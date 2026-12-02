@@ -67,3 +67,32 @@ body {
   --bs-btn-border-radius: 8px;
   font-weight: 700;
 }
+
+.botaoImpressora {
+  color: #fff;
+  border: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.botaoImpressora:hover, .botaoImpressora:focus-visible {
+    color: #DA6C01;
+    background-color: #fff;
+    border-color: #DA6C01;
+}
+
+.hc-switch .form-check-input {
+    width: 3.2rem;
+    height: 1.6rem;
+    cursor: pointer;
+}
+.hc-switch .form-check-input:checked {
+    background-color: #DB6E00;   /* seu laranja */
+    border-color: #DB6E00;
+}
+.hc-col-tecnologia { min-width: 80px; }
+
+.hc-status-em-uso {
+    min-width: 3.2rem;      /* mesma largura do switch */
+    text-align: center;
+    white-space: nowrap;
+}
