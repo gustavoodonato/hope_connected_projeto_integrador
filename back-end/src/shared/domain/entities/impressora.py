@@ -3,6 +3,7 @@ from src.shared.domain.entities.volume_impressao import VolumeImpressao
 from src.shared.domain.enums.status_disponibilidade_enum import StatusDisponibilidadeEnum
 from src.shared.domain.enums.tecnologia_impressora_enum import TecnologiaImpressoraEnum
 from src.shared.helpers.errors.domain_errors import EntityError
+from src.shared.domain.enums.material_impressao_enum import MaterialImpressaoEnum
 
 
 class Impressora(BaseModel):
@@ -36,6 +37,11 @@ class Impressora(BaseModel):
     tecnologia: TecnologiaImpressoraEnum = Field(
         ...,
         description="Tecnologia de impressão (FDM, SLA, ...)"
+    )
+
+    material_impressao: MaterialImpressaoEnum = Field(
+        ...,
+        description="Material de impressão"
     )
 
     volume_impressao: VolumeImpressao = Field(
