@@ -50,6 +50,10 @@
         escolher.type = "button";
         escolher.className = "btn hc-abas botaoImpressora";
         escolher.textContent = "Escolher Impressora";
+
+        escolher.dataset.bsToggle = "modal";
+        escolher.dataset.bsTarget = "#modal-solicitacao";
+    
         escolher.addEventListener("click", () => escolherImpressora(impressora, empresa));
 
         item.append(nome, tecnologia, escolher);

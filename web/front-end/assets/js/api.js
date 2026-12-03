@@ -85,6 +85,9 @@ const listarImpressoras = (fornecedorId) =>
 const listarMinhasImpressoras = () =>
     requisitar("/impressoras", { autenticada: true });
 
+const criarImpressora = (dados) =>
+    requisitar("/impressoras", { metodo: "POST", dados, autenticada: true });
+
 const atualizarImpressora = (id, dados) =>
     requisitar(`/impressoras/${id}`, { metodo: "PATCH", dados, autenticada: true });
 
