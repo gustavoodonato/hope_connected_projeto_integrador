@@ -24,8 +24,9 @@ class UpdateImpressoraController:
             impressora_id = inteiro_obrigatorio(request.data, "impressora_id")
             requester_id = requester_id_obrigatorio(request.data)
 
-            # só estes quatro campos são lidos: dono e id nunca mudam
+            # só estes cinco campos são lidos: dono e id nunca mudam
             marca_modelo = texto_opcional(request.data, "marca_modelo")
+            material_impressao = texto_opcional(request.data, "material_impressao")
             tecnologia = enum_opcional(request.data, "tecnologia", TecnologiaImpressoraEnum)
             status = enum_opcional(request.data, "status_disponibilidade", StatusDisponibilidadeEnum)
 
@@ -37,9 +38,10 @@ class UpdateImpressoraController:
                                              fieldTypeReceived=type(dados_volume))
                 volume = VolumeImpressao(**dados_volume)
 
-            if marca_modelo is None and tecnologia is None and volume is None and status is None:
+            if (marca_modelo is None and tecnologia is None and volume is None
+                    and material_impressao is None and status is None):
                 raise MissingParameters(
-                    "marca_modelo, tecnologia, volume_impressao ou status_disponibilidade")
+                    "marca_modelo, tecnologia, volume_impressao, material_impressao ou status_disponibilidade")
 
             impressora = self.usecase(
                 impressora_id=impressora_id,
@@ -47,6 +49,7 @@ class UpdateImpressoraController:
                 marca_modelo=marca_modelo,
                 tecnologia=tecnologia,
                 volume_impressao=volume,
+                material_impressao=material_impressao,
                 status_disponibilidade=status,
             )
 

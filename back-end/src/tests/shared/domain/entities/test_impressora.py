@@ -20,6 +20,7 @@ def dados_validos(volume):
         marca_modelo="Creality Ender 3 V2",
         tecnologia=TecnologiaImpressoraEnum.FDM,
         volume_impressao=volume,
+        material_impressao="PLA",
     )
 
 
@@ -32,6 +33,7 @@ class Test_Impressora:
             tecnologia=TecnologiaImpressoraEnum.FDM,
             volume_impressao=volume,
             status_disponibilidade=StatusDisponibilidadeEnum.EM_USO,
+            material_impressao="PLA",
         )
         assert impressora.id == 10
         assert impressora.id_usuario_fornecedor == 456
@@ -54,6 +56,7 @@ class Test_Impressora:
             tecnologia="SLA",
             volume_impressao={"x_mm": 192, "y_mm": 120, "z_mm": 245},
             status_disponibilidade="Inativa",
+            material_impressao="PLA",
         )
         assert impressora.tecnologia == TecnologiaImpressoraEnum.SLA
         assert impressora.status_disponibilidade == StatusDisponibilidadeEnum.INATIVA
@@ -147,3 +150,19 @@ class Test_VolumeImpressao:
         del dados[campo]
         with pytest.raises(ValidationError):
             VolumeImpressao(**dados)
+
+
+class Test_MaterialImpressao:
+    def test_12_chars_ok_and_trimmed(self, dados_validos):
+        assert Impressora(**{**dados_validos, "material_impressao": "x" * 12}).material_impressao == "x" * 12
+        assert Impressora(**{**dados_validos, "material_impressao": " PETG "}).material_impressao == "PETG"
+
+    @pytest.mark.parametrize("valor", ["x" * 13, "", "   ", 123, None])
+    def test_invalid(self, dados_validos, valor):
+        with pytest.raises(EntityError):
+            Impressora(**{**dados_validos, "material_impressao": valor})
+
+    def test_missing(self, dados_validos):
+        del dados_validos["material_impressao"]
+        with pytest.raises(EntityError):
+            Impressora(**dados_validos)

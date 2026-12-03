@@ -7,7 +7,8 @@ def impressora(id_, nome):
     return Impressora(
         id=id_, id_usuario_fornecedor=456, marca_modelo=nome,
         tecnologia=TecnologiaImpressoraEnum.SLA,
-        volume_impressao=VolumeImpressao(x_mm=100, y_mm=100, z_mm=150))
+        volume_impressao=VolumeImpressao(x_mm=100, y_mm=100, z_mm=150),
+        material_impressao="PLA",)
 
 class Test_GetAllImpressorasViewmodel:
     def test_to_dict(self):

@@ -17,6 +17,7 @@ class UpdateImpressoraUsecase:
 
     def __call__(self, impressora_id: int, requester_id: int, marca_modelo: Optional[str] = None, tecnologia: Optional[TecnologiaImpressoraEnum] = None,
                     volume_impressao: Optional[VolumeImpressao] = None,
+                    material_impressao: Optional[str] = None,
                     status_disponibilidade: Optional[StatusDisponibilidadeEnum] = None) -> Impressora:
         impressora = buscar_impressora_do_dono(
             self.user_repo, self.impressora_repo, impressora_id, requester_id,
@@ -33,5 +34,6 @@ class UpdateImpressoraUsecase:
             marca_modelo=marca_modelo,
             tecnologia=tecnologia,
             volume_impressao=volume_impressao,
+            material_impressao=material_impressao,
             status_disponibilidade=status_disponibilidade,
         )

@@ -7,7 +7,8 @@ def auth(user_id) -> dict:
     return {"Authorization": f"Bearer {TokenHandler.generate(user_id)}"}
 
 CORPO = {"marca_modelo": "Prusa MK4", "tecnologia": "FDM",
-         "volume_impressao": {"x_mm": 250, "y_mm": 210, "z_mm": 220}}
+         "volume_impressao": {"x_mm": 250, "y_mm": 210, "z_mm": 220},
+            "material_impressao": "PLA"}
 
 @pytest.fixture
 def client():

@@ -18,9 +18,10 @@ def impressora_repo():
 def usecase(impressora_repo):
     return CreateImpressoraUsecase(UserRepositoryMock(), impressora_repo)
 
-def criar(usecase, requester_id=456, marca_modelo="Creality Ender 3 V2"):
+def criar(usecase, requester_id=456, marca_modelo="Creality Ender 3 V2", material_impressao="PLA"):
     return usecase(requester_id=requester_id, marca_modelo=marca_modelo,
-                   tecnologia=TecnologiaImpressoraEnum.FDM, volume_impressao=volume)
+                   tecnologia=TecnologiaImpressoraEnum.FDM, volume_impressao=volume,
+                   material_impressao=material_impressao)
 
 class Test_CreateImpressoraUsecase:
     def test_fornecedor_creates(self, usecase):

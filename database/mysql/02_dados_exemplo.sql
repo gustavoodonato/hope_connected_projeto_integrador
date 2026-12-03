@@ -53,14 +53,14 @@ VALUES
 -- Atendimentos (impressora que produz + cópia das especificações) -------
 INSERT INTO atendimentos_solicitacao
   (id, id_solicitacao, id_usuario_fornecedor, id_impressora,
-   marca_modelo, tecnologia, volume_x_mm, volume_y_mm, volume_z_mm,
+   marca_modelo, tecnologia, material_impressao, volume_x_mm, volume_y_mm, volume_z_mm,
    data_aceite, status_producao)
 VALUES
   (1, 2, 456, 2,
-   'Anycubic Photon Mono X', 'SLA', 192, 120, 245,
+   'Anycubic Photon Mono X', 'SLA', 'Resina', 192, 120, 245,
    '2026-11-11 16:00:00', 'Imprimindo'),
   (2, 4, 789, 3,
-   'Bambu Lab P1S', 'FDM', 256, 256, 256,
+   'Bambu Lab P1S', 'FDM', 'PLA', 256, 256, 256,
    '2026-11-06 09:30:00', 'Entregue');
 
 -- Envios ---------------------------------------------------------------

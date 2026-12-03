@@ -10,7 +10,8 @@ class Test_UpdateImpressoraViewmodel:
             id=3, id_usuario_fornecedor=456, marca_modelo="Elegoo Mars",
             tecnologia=TecnologiaImpressoraEnum.SLA,
             volume_impressao=VolumeImpressao(x_mm=100, y_mm=100, z_mm=150),
-            status_disponibilidade=StatusDisponibilidadeEnum.INATIVA)
+            status_disponibilidade=StatusDisponibilidadeEnum.INATIVA,
+            material_impressao="PLA",)
 
         result = UpdateImpressoraViewmodel(impressora).to_dict()
 

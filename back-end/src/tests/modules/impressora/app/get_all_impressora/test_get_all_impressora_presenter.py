@@ -7,7 +7,8 @@ def auth(user_id) -> dict:
 
 def corpo(nome):
     return {"marca_modelo": nome, "tecnologia": "FDM",
-            "volume_impressao": {"x_mm": 220, "y_mm": 220, "z_mm": 250}}
+            "volume_impressao": {"x_mm": 220, "y_mm": 220, "z_mm": 250},
+            "material_impressao": "PLA"}
 
 @pytest.fixture
 def client():

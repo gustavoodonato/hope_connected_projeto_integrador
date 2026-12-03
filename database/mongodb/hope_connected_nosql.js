@@ -37,6 +37,7 @@ db.impressoras_3d.insertMany([
     marca_modelo: "Creality Ender 3 V2",
     tecnologia: "FDM",
     volume_impressao: { x_mm: 220, y_mm: 220, z_mm: 250 },
+    material_impressao: "PLA",
     status_disponibilidade: "Disponível"
   },
   {
@@ -45,6 +46,7 @@ db.impressoras_3d.insertMany([
     marca_modelo: "Anycubic Photon Mono X",
     tecnologia: "SLA",
     volume_impressao: { x_mm: 192, y_mm: 120, z_mm: 245 },
+    material_impressao: "Resina",
     status_disponibilidade: "Em Uso"
   },
   {
@@ -53,6 +55,7 @@ db.impressoras_3d.insertMany([
     marca_modelo: "Bambu Lab P1S",
     tecnologia: "FDM",
     volume_impressao: { x_mm: 256, y_mm: 256, z_mm: 256 },
+    material_impressao: "PLA",
     status_disponibilidade: "Disponível"
   }
 ]);

@@ -20,12 +20,14 @@ class CreateImpressoraController:
             marca_modelo = texto_obrigatorio(request.data, "marca_modelo")
             tecnologia = enum_obrigatorio(request.data, "tecnologia", TecnologiaImpressoraEnum)
             volume_impressao = VolumeImpressao(**dict_obrigatorio(request.data, "volume_impressao"))
+            material_impressao = texto_obrigatorio(request.data, "material_impressao")
 
             impressora = self.usecase(
                 requester_id=requester_id,
                 marca_modelo=marca_modelo,
                 tecnologia=tecnologia,
                 volume_impressao=volume_impressao,
+                material_impressao=material_impressao,
             )
 
             return Created(CreateImpressoraViewmodel(impressora).to_dict())

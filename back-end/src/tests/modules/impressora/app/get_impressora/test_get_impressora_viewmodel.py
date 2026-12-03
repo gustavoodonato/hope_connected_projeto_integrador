@@ -8,7 +8,8 @@ def impressora():
     return Impressora(
         id=1, id_usuario_fornecedor=456, marca_modelo="Anycubic Photon",
         tecnologia=TecnologiaImpressoraEnum.SLA,
-        volume_impressao=VolumeImpressao(x_mm=100, y_mm=100, z_mm=150))
+        volume_impressao=VolumeImpressao(x_mm=100, y_mm=100, z_mm=150),
+        material_impressao="PLA",)
 
 
 class Test_GetImpressoraViewmodel:

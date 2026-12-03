@@ -95,6 +95,7 @@ CREATE TABLE atendimentos_solicitacao (
   -- cópia das especificações da impressora no momento do aceite
   marca_modelo          VARCHAR(120) NOT NULL,
   tecnologia            VARCHAR(30)  NOT NULL,
+  material_impressao    VARCHAR(12)  NOT NULL,   -- material da impressora (texto livre, até 12 caracteres)
   volume_x_mm           DECIMAL(7,2) NOT NULL,
   volume_y_mm           DECIMAL(7,2) NOT NULL,
   volume_z_mm           DECIMAL(7,2) NOT NULL,

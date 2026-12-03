@@ -43,10 +43,23 @@ class Impressora(BaseModel):
         description="Volume máximo de impressão, em milímetros"
     )
 
+    material_impressao: str = Field(
+        ...,
+        min_length=1,
+        max_length=12,
+        description="Material que a impressora usa (texto livre, até 12 caracteres. Ex: PLA, PETG, Resina)"
+    )
+
     status_disponibilidade: StatusDisponibilidadeEnum = Field(
         default=StatusDisponibilidadeEnum.DISPONIVEL,
         description="Status de disponibilidade da impressora"
     )
+
+    @field_validator('material_impressao', mode='before')
+    @classmethod
+    def limpar_material_impressao(cls, v):
+        # tira espaços das pontas ANTES de checar o tamanho (" PLA " vale como "PLA")
+        return v.strip() if isinstance(v, str) else v
 
     @field_validator('marca_modelo')
     @classmethod

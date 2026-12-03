@@ -13,7 +13,8 @@ def auth(user_id) -> dict:
 
 def corpo(**alteracoes):
     base = {"marca_modelo": "Creality Ender 3 V2", "tecnologia": "FDM",
-            "volume_impressao": {"x_mm": 220, "y_mm": 220, "z_mm": 250}}
+            "volume_impressao": {"x_mm": 220, "y_mm": 220, "z_mm": 250},
+            "material_impressao": "PLA"}
     base.update(alteracoes)
     return base
 
@@ -59,7 +60,7 @@ class Test_CreateImpressoraController:
     def test_token_of_a_user_that_does_not_exist(self, controller):
         assert controller(make_request(corpo(), requester_id=999)).status_code == 401
 
-    @pytest.mark.parametrize("campo", ["marca_modelo", "tecnologia", "volume_impressao"])
+    @pytest.mark.parametrize("campo", ["marca_modelo", "tecnologia", "volume_impressao", "material_impressao"])
     def test_missing_field(self, controller, campo):
         body = corpo()
         del body[campo]
@@ -67,7 +68,9 @@ class Test_CreateImpressoraController:
 
     @pytest.mark.parametrize("campo,valor", [("marca_modelo", 123), ("marca_modelo", "   "),
                                              ("tecnologia", 123), ("tecnologia", "XYZ"),
-                                             ("volume_impressao", "220")])
+                                             ("volume_impressao", "220"),
+                                             ("material_impressao", 123), ("material_impressao", "   "),
+                                             ("material_impressao", "x" * 13)])
     def test_invalid_field(self, controller, campo, valor):
         assert controller(make_request(corpo(**{campo: valor}))).status_code == 400
 
@@ -114,3 +117,7 @@ class Test_CreateImpressoraController:
             raise RuntimeError("falha inesperada")
 
         assert CreateImpressoraController(usecase_quebrado)(make_request(corpo())).status_code == 500
+    def test_material_with_exactly_12_chars_and_trimmed(self, controller):
+        assert controller(make_request(corpo(material_impressao="x" * 12))).status_code == 201
+        r = controller(make_request(corpo(material_impressao="  PETG  ")))
+        assert r.status_code == 201 and r.body["material_impressao"] == "PETG"

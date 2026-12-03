@@ -38,6 +38,7 @@ class IImpressoraRepository(ABC):
         marca_modelo: Optional[str] = None,
         tecnologia: Optional[TecnologiaImpressoraEnum] = None,
         volume_impressao: Optional[VolumeImpressao] = None,
+        material_impressao: Optional[str] = None,
         status_disponibilidade: Optional[StatusDisponibilidadeEnum] = None,
     ) -> Impressora:
         """

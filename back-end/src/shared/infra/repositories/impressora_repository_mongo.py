@@ -7,6 +7,9 @@ from src.shared.domain.repositories.impressora_repository_interface import IImpr
 from src.shared.helpers.errors.usecase_errors import NoItemsFound
 from src.shared.infra.database.mongo_connection import get_mongo_db
 
+# impressoras cadastradas antes do campo existir não têm material no documento
+MATERIAL_PADRAO = "A definir"
+
 
 def _para_documento(impressora: Impressora) -> dict:
     return {
@@ -19,6 +22,7 @@ def _para_documento(impressora: Impressora) -> dict:
             "y_mm": impressora.volume_impressao.y_mm,
             "z_mm": impressora.volume_impressao.z_mm,
         },
+        "material_impressao": impressora.material_impressao,
         "status_disponibilidade": impressora.status_disponibilidade.value,
     }
 
@@ -30,6 +34,7 @@ def _para_impressora(doc: dict) -> Impressora:
         marca_modelo=doc["marca_modelo"],
         tecnologia=TecnologiaImpressoraEnum(doc["tecnologia"]),
         volume_impressao=VolumeImpressao(**doc["volume_impressao"]),
+        material_impressao=doc.get("material_impressao") or MATERIAL_PADRAO,
         status_disponibilidade=StatusDisponibilidadeEnum(doc["status_disponibilidade"]),
     )
 
@@ -102,6 +107,7 @@ class ImpressoraRepositoryMongo(IImpressoraRepository):
         marca_modelo: Optional[str] = None,
         tecnologia: Optional[TecnologiaImpressoraEnum] = None,
         volume_impressao: Optional[VolumeImpressao] = None,
+        material_impressao: Optional[str] = None,
         status_disponibilidade: Optional[StatusDisponibilidadeEnum] = None,
     ) -> Impressora:
         atual = self.get_impressora(impressora_id)
@@ -110,6 +116,7 @@ class ImpressoraRepositoryMongo(IImpressoraRepository):
             "marca_modelo": marca_modelo,
             "tecnologia": tecnologia,
             "volume_impressao": volume_impressao,
+            "material_impressao": material_impressao,
             "status_disponibilidade": status_disponibilidade,
         }
         novos_valores = {k: v for k, v in novos_valores.items() if v is not None}

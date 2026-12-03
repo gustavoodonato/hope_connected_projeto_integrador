@@ -9,7 +9,8 @@ def auth(user_id) -> dict:
 
 
 CORPO = {"marca_modelo": "Alterar Esta", "tecnologia": "FDM",
-         "volume_impressao": {"x_mm": 220, "y_mm": 220, "z_mm": 250}}
+         "volume_impressao": {"x_mm": 220, "y_mm": 220, "z_mm": 250},
+            "material_impressao": "PLA"}
 
 
 @pytest.fixture

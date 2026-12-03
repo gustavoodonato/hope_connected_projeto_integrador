@@ -9,7 +9,8 @@ def impressora():
         id=1, id_usuario_fornecedor=456, marca_modelo="Creality Ender 3 V2",
         tecnologia=TecnologiaImpressoraEnum.FDM,
         volume_impressao=VolumeImpressao(x_mm=220, y_mm=220, z_mm=250),
-        status_disponibilidade=StatusDisponibilidadeEnum.EM_USO)
+        status_disponibilidade=StatusDisponibilidadeEnum.EM_USO,
+        material_impressao="PLA",)
 
 class Test_CreateImpressoraViewmodel:
     def test_to_dict(self):

@@ -41,7 +41,8 @@ def cadastrar(repo, fornecedor_id=456, status=DISPONIVEL):
         id_usuario_fornecedor=fornecedor_id, marca_modelo="Original",
         tecnologia=TecnologiaImpressoraEnum.FDM,
         volume_impressao=VolumeImpressao(x_mm=200, y_mm=200, z_mm=200),
-        status_disponibilidade=status))
+        status_disponibilidade=status,
+        material_impressao="PLA",))
 
 def make_request(impressora_id, body, requester_id=456, headers=None):
     if headers is None:

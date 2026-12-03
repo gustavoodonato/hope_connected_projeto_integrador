@@ -26,7 +26,8 @@ def cadastrar(repo, fornecedor_id=456, status=DISPONIVEL):
         id_usuario_fornecedor=fornecedor_id, marca_modelo="Apagar",
         tecnologia=TecnologiaImpressoraEnum.FDM,
         volume_impressao=VolumeImpressao(x_mm=200, y_mm=200, z_mm=200),
-        status_disponibilidade=status))
+        status_disponibilidade=status,
+        material_impressao="PLA",))
 
 class Test_DeleteImpressoraUsecase:
     @pytest.mark.parametrize("status", [DISPONIVEL, INATIVA])

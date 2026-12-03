@@ -19,6 +19,7 @@ class ImpressoraRepositoryMock(IImpressoraRepository):
                 marca_modelo="Creality Ender 3 V2",
                 tecnologia=TecnologiaImpressoraEnum.FDM,
                 volume_impressao=VolumeImpressao(x_mm=220, y_mm=220, z_mm=250),
+                material_impressao="PLA",
                 status_disponibilidade=StatusDisponibilidadeEnum.DISPONIVEL,
             ),
             Impressora(
@@ -27,6 +28,7 @@ class ImpressoraRepositoryMock(IImpressoraRepository):
                 marca_modelo="Anycubic Photon Mono X",
                 tecnologia=TecnologiaImpressoraEnum.SLA,
                 volume_impressao=VolumeImpressao(x_mm=192, y_mm=120, z_mm=245),
+                material_impressao="Resina",
                 status_disponibilidade=StatusDisponibilidadeEnum.EM_USO,
             ),
             Impressora(
@@ -35,6 +37,7 @@ class ImpressoraRepositoryMock(IImpressoraRepository):
                 marca_modelo="Bambu Lab P1S",
                 tecnologia=TecnologiaImpressoraEnum.FDM,
                 volume_impressao=VolumeImpressao(x_mm=256, y_mm=256, z_mm=256),
+                material_impressao="PLA",
                 status_disponibilidade=StatusDisponibilidadeEnum.DISPONIVEL,
             ),
         ]
@@ -69,6 +72,7 @@ class ImpressoraRepositoryMock(IImpressoraRepository):
         marca_modelo: Optional[str] = None,
         tecnologia: Optional[TecnologiaImpressoraEnum] = None,
         volume_impressao: Optional[VolumeImpressao] = None,
+        material_impressao: Optional[str] = None,
         status_disponibilidade: Optional[StatusDisponibilidadeEnum] = None,
     ) -> Impressora:
         impressora_atual = self.get_impressora(impressora_id)
@@ -77,6 +81,7 @@ class ImpressoraRepositoryMock(IImpressoraRepository):
             "marca_modelo": marca_modelo,
             "tecnologia": tecnologia,
             "volume_impressao": volume_impressao,
+            "material_impressao": material_impressao,
             "status_disponibilidade": status_disponibilidade,
         }
         novos_valores = {k: v for k, v in novos_valores.items() if v is not None}

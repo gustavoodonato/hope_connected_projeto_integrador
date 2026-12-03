@@ -14,6 +14,7 @@ def nova_impressora() -> Impressora:
         marca_modelo="Prusa MK4",
         tecnologia=TecnologiaImpressoraEnum.FDM,
         volume_impressao=VolumeImpressao(x_mm=250, y_mm=210, z_mm=220),
+        material_impressao="PLA",
     )
 
 

@@ -31,7 +31,8 @@ def cadastrar(repo, fornecedor_id=456, status=DISPONIVEL):
         id_usuario_fornecedor=fornecedor_id, marca_modelo="Original",
         tecnologia=TecnologiaImpressoraEnum.FDM,
         volume_impressao=VolumeImpressao(x_mm=200, y_mm=200, z_mm=200),
-        status_disponibilidade=status))
+        status_disponibilidade=status,
+        material_impressao="PLA",))
 
 
 class Test_UpdateImpressoraUsecase:
@@ -104,3 +105,8 @@ class Test_UpdateImpressoraUsecase:
         with pytest.raises(EntityError):
             usecase(impressora_id=criada.id, requester_id=456, marca_modelo="   ")
         assert repo.get_impressora(criada.id).marca_modelo == "Original"
+    def test_updates_material(self, usecase, repo):
+        criada = cadastrar(repo)
+        atual = usecase(impressora_id=criada.id, requester_id=456, material_impressao="PETG")
+        assert atual.material_impressao == "PETG"
+        assert repo.get_impressora(criada.id).material_impressao == "PETG"

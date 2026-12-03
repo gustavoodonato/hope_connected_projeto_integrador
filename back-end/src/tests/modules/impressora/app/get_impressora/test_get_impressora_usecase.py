@@ -29,7 +29,8 @@ def cadastrar(repo, fornecedor_id, status=DISPONIVEL):
         id_usuario_fornecedor=fornecedor_id, marca_modelo="Impressora de teste",
         tecnologia=TecnologiaImpressoraEnum.FDM,
         volume_impressao=VolumeImpressao(x_mm=200, y_mm=200, z_mm=200),
-        status_disponibilidade=status))
+        status_disponibilidade=status,
+        material_impressao="PLA",))
 
 
 class Test_GetImpressoraUsecase:

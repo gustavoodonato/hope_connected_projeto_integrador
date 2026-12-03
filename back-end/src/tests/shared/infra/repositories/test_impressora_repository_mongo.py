@@ -11,12 +11,13 @@ from src.shared.infra.repositories.impressora_repository_mongo import Impressora
 
 
 def nova(id_fornecedor=456, marca="Creality Ender 3 V2", tecnologia=TecnologiaImpressoraEnum.FDM,
-         volume=(220, 220, 250), status=StatusDisponibilidadeEnum.DISPONIVEL) -> Impressora:
+         volume=(220, 220, 250), status=StatusDisponibilidadeEnum.DISPONIVEL, material="PLA") -> Impressora:
     return Impressora(
         id_usuario_fornecedor=id_fornecedor,
         marca_modelo=marca,
         tecnologia=tecnologia,
         volume_impressao=VolumeImpressao(x_mm=volume[0], y_mm=volume[1], z_mm=volume[2]),
+        material_impressao=material,
         status_disponibilidade=status,
     )
 
@@ -49,6 +50,7 @@ class Test_ImpressoraRepositoryMongo:
             "marca_modelo": "Anycubic Photon Mono X",
             "tecnologia": "SLA",
             "volume_impressao": {"x_mm": 192, "y_mm": 120, "z_mm": 245},
+            "material_impressao": "PLA",
             "status_disponibilidade": "Em Uso",
         }
 
@@ -132,3 +134,11 @@ class Test_ImpressoraRepositoryMongo:
     def test_numero_apagado_nunca_e_reaproveitado(self, repo):
         repo.delete_impressora(3)
         assert repo.create_impressora(nova(789, "Nova")).id == 4
+
+    def test_documento_antigo_sem_material_vira_a_definir(self, repo):
+        repo._impressoras.update_one({"_id": 1}, {"$unset": {"material_impressao": ""}})
+        assert repo.get_impressora(1).material_impressao == "A definir"
+
+    def test_update_do_material(self, repo):
+        assert repo.update_impressora(1, material_impressao="PETG").material_impressao == "PETG"
+        assert repo.get_impressora(1).material_impressao == "PETG"

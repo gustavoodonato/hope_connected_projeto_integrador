@@ -109,7 +109,7 @@ O MongoDB não confere chaves estrangeiras, então a ligação é feita pelos id
 | `atendimentos_solicitacao.id_impressora` (MySQL) | `impressoras_3d._id` (Mongo, um número) |
 
 - O `_id` da impressora no Mongo é um **número**, igual ao `id` da entidade. O próximo número vem da coleção `contadores`, e um número apagado nunca é reaproveitado.
-- Em `atendimentos_solicitacao` fica também uma **cópia das especificações** da impressora (modelo, tecnologia e volume) no momento em que o fornecedor aceita o pedido.
+- Em `atendimentos_solicitacao` fica também uma **cópia das especificações** da impressora (modelo, tecnologia, material e volume) no momento em que o fornecedor aceita o pedido.
 - A coluna `id_usuario_destinatario` da solicitação diz **qual fornecedor aceitou**; fica vazia (`NULL`) enquanto o pedido está aberto.
 
 ## 6. Dados de exemplo
