@@ -6,8 +6,6 @@ class Sidebar extends HTMLElement {
                     <a href="#" data-tela="perfil" class="hc-side-item"><i class="bi bi-person"></i><span>Perfil</span></a>
                     <a href="#" data-tela="inicio" class="hc-side-item"><i class="bi bi-house"></i><span>Início</span></a>
                     <a href="#sobre-nos" data-tela="sobre-nos" class="hc-side-item"><i class="bi bi-info-square"></i><span>Sobre</span></a>
-                    <a href="#" data-tela="suporte" class="hc-side-item"><i class="bi bi-question-square"></i><span>Suporte</span></a>
-
                     <a href="#" data-acao="sair" class="hc-side-item mt-sm-auto"><i class="bi bi-box-arrow-left"></i><span>Sair</span></a>
                 </nav>
             </aside>

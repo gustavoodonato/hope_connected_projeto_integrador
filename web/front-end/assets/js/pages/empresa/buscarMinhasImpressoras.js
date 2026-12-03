@@ -46,16 +46,7 @@
             controle.appendChild(interruptor);
         }
 
-        // botão "..." (por enquanto sem ação)
-        const mais = document.createElement("button");
-        mais.type = "button";
-        mais.className = "btn btn-link text-dark p-0";
-        mais.setAttribute("aria-label", "Mais opções");
-        const icone = document.createElement("i");
-        icone.className = "bi bi-three-dots";
-        mais.appendChild(icone);
-
-        item.append(nome, tecnologia, controle, mais);
+        item.append(nome, tecnologia, controle);
         return item;
     }
 
@@ -114,3 +105,25 @@
 
     window.carregarMinhasImpressoras = carregarMinhasImpressoras;
 })();
+
+const tituloModal = document.getElementById('titulo-modal-impressora');
+const btnSalvar = document.getElementById('btn-salvar-impressora');
+const formImpressora = document.getElementById('form-impressora');
+
+// Quando clicar em "Adicionar uma impressora" (ajuste o seletor do seu botão laranja)
+document.querySelector('[data-bs-target="#modal-impressora"]:not(.btn-editar-impressora)')?.addEventListener('click', () => {
+    formImpressora.reset();
+    tituloModal.textContent = 'Adicione uma Impressora';
+    btnSalvar.innerHTML = '<i class="bi bi-plus-lg"></i> Adicionar';
+});
+
+// Quando clicar em "Editar Impressora" no menu dos 3 pontinhos
+document.querySelectorAll('.btn-editar-impressora').forEach(botao => {
+    botao.addEventListener('click', () => {
+        tituloModal.textContent = 'Editar Impressora';
+        btnSalvar.innerHTML = '<i class="bi bi-check-lg"></i> Atualizar';
+        
+        // Aqui você pode preencher os inputs com os dados da impressora selecionada
+    });
+});
+

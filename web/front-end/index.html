@@ -23,6 +23,7 @@
     <link rel="stylesheet" href="../front-end/assets/css/pages/sobre-nos.css">
     <link rel="stylesheet" href="../front-end/assets/css/pages/suporte.css">
     <link rel="stylesheet" href="../front-end/assets/css/global/tabela-solicitacoes.css">
+    <link rel="stylesheet" href="../front-end/assets/css/pages/perfil.css">
 
     <!-- CSS dos components -->
     <link rel="stylesheet" href="../front-end/assets/js/components/navbar/navbar.css">
@@ -205,66 +206,206 @@
         </main>
     </div>
 
-    <!-- tela suporte -->
-    <div id="suporte" class="tela d-none">
-        <main>
-            <hc-navbar></hc-navbar>
-            <div class="container-fluid px-5 px-md-4 pb-4">
-                <div class="row">
-                    <div class="col-12">
-                        <div class="text-center mb-4">
-                            <h1 class="fw-bold mb-4">Suporte</h1>
-                        </div>
-                        <section class="card hc-card hc-sombra p-3 p-md-4">
-                            <form novalidate>
-                                <div class="mb-2">
-                                    <label for="campo-email-suporte" class="form-label">E-mail para contato:</label>
-                                </div>
-                                <div class="mb-3">
-                                    <input type="email" id="campo-email-suporte" placeholder="Digite aqui..." class="form-control hc-input">
-                                </div>
-                                <div class="mb-2">
-                                    <label for="campo-suporte" class="form-label">Categoria para suporte:</label>
-                                </div>
-                                <div class="mb-3">
-                                    <select class="form-select hc-input" id="campo-suporte" required>
-                                        <option value="" selected disabled>Tipo</option>
-                                        <option value="login">Login</option>
-                                        <option value="adicao-impressora">Adição de impressora</option>
-                                        <option value="envio-de-solicitacao">Envio de solicitação</option>
-                                        <option value="bug-visual">Bug/Falha visual</option>
-                                        <option value="outra">Outra</option>
-                                    </select>
-                                </div>
-                                <div class="mb-2">
-                                    <label for="campo-descricao-suporte" class="form-label">Descrição do problema</label>
-                                </div>
-                                <div class="mb-3">
-                                    <textarea class="form-control hc-input" id="campo-descricao-suporte" rows="5"
-                                              placeholder="Digite aqui..."></textarea>
-                                </div>
-                                <div class="mb-3">
-                                    <button type="submit" class="btn hc-btn w-100 py-3 mt-2">Enviar</button>
-                                </div>
-                            </form>
-                        </section>
-                    </div>
-                </div>
-            </div>
-        </main>
-    </div>
-
-    <!-- tela perfil user -->
+    <!-- tela de perfil de user -->
     <div id="perfil" class="tela d-none d-flex flex-column flex-sm-row min-vh-100">
         <hc-sidebar></hc-sidebar>
+
         <main class="flex-grow-1 p-3 p-md-4 hc-conteudo">
             <section class="card hc-card hc-sombra p-3 p-md-4 mb-4">
-                <p class="text-center text-body-secondary py-4 mb-0" id="">
-                    Donato não fez essa página ;-;
+                <h1 class="titulo-perfil fs-1 fw-bold">Seu Perfil</h1>
+                <p class="text-body-secondary mb-5">
+                    Aqui, você pode visualizar suas informações e alterá-las quando quiser!
                 </p>
+
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label class="painel-info-perfil fs-5 fw-bold d-block">Nome de usuário</label>
+                        <p class="text-body-secondary mb-0" id="view-perfil">IMT - Instituto Mauá de Tecnologia</p>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label class="painel-info-perfil fs-5 fw-bold d-block">E-mail</label>
+                        <p class="text-body-secondary mb-0" id="view-email">fablab.imt@maua.br</p>
+                    </div>
+
+                    <div class="col-12 col-md-6 apenas-empresa d-none">
+                        <label class="painel-info-perfil fs-5 fw-bold d-block">Telefone</label>
+                        <p class="text-body-secondary mb-0" id="view-telefone">(11) 22222-3333</p>
+                    </div>
+                </div>
+
+                <button type="button" class="btn hc-btn px-3 mt-4 align-self-end"
+                    data-bs-toggle="modal" data-bs-target="#modal-atualizar-conta">
+                    Atualizar Dados da Conta
+                </button>
+            </section>
+
+
+            <section class="card hc-card hc-sombra p-3 p-md-4 painel-info-empresa d-none">
+                <h2 class="painel-info-perfil fs-4 fw-bold">Endereço</h2>
+                <p class="text-body-secondary mb-5">
+                    Aqui estão suas informações do endereço da sua empresa, você também pode alterá-las!
+                </p>
+
+                <div class="row g-3">
+                    <div class="col-12 col-md-5">
+                        <label class="painel-info-perfil fs-5 fw-bold d-block">Rua</label>
+                        <p class="text-body-secondary mb-0" id="view-rua">Rua X</p>
+                    </div>
+
+                    <div class="col-6 col-md-3">
+                        <label class="painel-info-perfil fs-5 fw-bold d-block">Número</label>
+                        <p class="text-body-secondary mb-0" id="view-numero">323</p>
+                    </div>
+
+                    <div class="col-6 col-md-4">
+                        <label class="painel-info-perfil fs-5 fw-bold d-block">Bairro</label>
+                        <p class="text-body-secondary mb-0" id="view-bairro">Bairro X</p>
+                    </div>
+
+                    <div class="col-12 col-md-5">
+                        <label class="painel-info-perfil fs-5 fw-bold d-block">Cidade</label>
+                        <p class="text-body-secondary mb-0" id="view-cidade">São Paulo</p>
+                    </div>
+
+                    <div class="col-4 col-md-3">
+                        <label class="painel-info-perfil fs-5 fw-bold d-block">UF</label>
+                        <p class="text-body-secondary mb-0" id="view-uf">SP</p>
+                    </div>
+
+                    <div class="col-8 col-md-4">
+                        <label class="painel-info-perfil fs-5 fw-bold d-block">CEP</label>
+                        <p class="text-body-secondary mb-0" id="view-cep">12345-000</p>
+                    </div>
+                </div>
+
+                <button type="button" class="btn hc-btn px-3 mt-4 align-self-end"
+                    data-bs-toggle="modal" data-bs-target="#modal-atualizar-endereco">
+                    Atualizar Endereço
+                </button>
             </section>
         </main>
     </div>
+
+    <div class="modal fade" id="modal-atualizar-conta" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content hc-card">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Atualizar Dados da Conta</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+
+                <div class="modal-body">
+                    <form id="form-atualizar-conta" class="row g-3" novalidate>
+                        <div class="col-12">
+                            <label for="campo-nome" class="form-label">Nome</label>
+                            <input type="text" class="form-control hc-input" id="campo-nome"
+                                placeholder="Digite aqui..." required>
+                            <div class="invalid-feedback">Informe o nome.</div>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="campo-email" class="form-label">E-mail</label>
+                            <input type="email" class="form-control hc-input" id="campo-email"
+                                placeholder="Digite aqui..." maxlength="60" required>
+                            <div class="invalid-feedback">Informe o e-mail.</div>
+                        </div>
+
+                        <div class="col-12 apenas-empresa d-none">
+                            <label for="campo-telefone" class="form-label">Telefone</label>
+                            <input type="tel" class="form-control hc-input" id="campo-telefone"
+                                placeholder="(11) 99999-9999">
+                        </div>
+
+                        <div class="col-12">
+                            <label for="campo-senha" class="form-label">Nova Senha</label>
+                            <input type="password" class="form-control hc-input" id="campo-senha" 
+                                placeholder="Informe a nova senha...">
+                        </div>
+
+                        <div class="col-12">
+                            <label for="campo-confirmar-senha" class="form-label">Confirmar Senha</label>
+                            <input type="password" class="form-control hc-input" id="campo-confirmar-senha" 
+                                placeholder="Confirme a nova senha...">
+                            <div class="invalid-feedback">As senhas não coincidem.</div>
+                        </div>
+
+                        <div class="col-12 text-end mt-4">
+                            <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">Cancelar</button>
+                            <button type="submit" class="btn hc-btn py-2 px-4">
+                                <i class="bi bi-check-lg"></i> Atualizar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modal-atualizar-endereco" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content hc-card">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Atualizar Endereço</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+
+                <div class="modal-body">
+                    <form id="form-atualizar-endereco" class="row g-3" novalidate>
+                        <div class="col-12">
+                            <label for="campo-cep" class="form-label">CEP</label>
+                            <input type="text" class="form-control hc-input" id="campo-cep"
+                                placeholder="00000-000" maxlength="9" required>
+                            <div class="invalid-feedback">Informe o CEP.</div>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="campo-rua" class="form-label">Rua</label>
+                            <input type="text" class="form-control hc-input" id="campo-rua"
+                                placeholder="Digite a rua..." required>
+                            <div class="invalid-feedback">Informe a rua.</div>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="campo-numero" class="form-label">Número</label>
+                            <input type="text" class="form-control hc-input" id="campo-numero"
+                                placeholder="Digite o número..." required>
+                            <div class="invalid-feedback">Informe o número.</div>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="campo-bairro" class="form-label">Bairro</label>
+                            <input type="text" class="form-control hc-input" id="campo-bairro"
+                                placeholder="Digite o bairro..." required>
+                            <div class="invalid-feedback">Informe o bairro.</div>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="campo-cidade" class="form-label">Cidade</label>
+                            <input type="text" class="form-control hc-input" id="campo-cidade"
+                                placeholder="Digite a cidade..." required>
+                            <div class="invalid-feedback">Informe a cidade.</div>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="campo-uf" class="form-label">UF</label>
+                            <input type="text" class="form-control hc-input" id="campo-uf"
+                                placeholder="Ex: SP" maxlength="2" required>
+                            <div class="invalid-feedback">Informe a UF.</div>
+                        </div>
+
+                        <div class="col-12 text-end mt-4">
+                            <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">Cancelar</button>
+                            <button type="submit" class="btn hc-btn py-2 px-4">
+                                <i class="bi bi-check-lg"></i> Atualizar Endereço
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
 
     <!-- tela user empresa  -->
     <div id="usuario-empresa" class="tela d-none d-flex flex-column flex-sm-row min-vh-100">
@@ -276,67 +417,68 @@
             <ul class="nav nav-pills hc-abas mb-4" id="abas-empresa" role="tablist">
                 <li class="nav-item" role="presentation">
                     <button class="nav-link active" id="aba-impressoras" data-bs-toggle="pill"
-                            data-bs-target="#painel-impressoras" type="button" role="tab"
-                            aria-controls="painel-impressoras" aria-selected="true">
-                        Minhas Impressoras
-                    </button>
-                </li>
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link" id="aba-solicitacoes-empresa" data-bs-toggle="pill"
-                            data-bs-target="#painel-solicitacoes-empresa" type="button" role="tab"
-                            aria-controls="painel-solicitacoes-empresa" aria-selected="false">
-                        Visualizar Solicitações
-                    </button>
-                </li>
-            </ul>
-
-            <!-- Painéis -->
-            <div class="tab-content">
-
+                    data-bs-target="#painel-impressoras" type="button" role="tab"
+                    aria-controls="painel-impressoras" aria-selected="true">
+                    Minhas Impressoras
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="aba-solicitacoes-empresa" data-bs-toggle="pill"
+                data-bs-target="#painel-solicitacoes-empresa" type="button" role="tab"
+                aria-controls="painel-solicitacoes-empresa" aria-selected="false">
+                Visualizar Solicitações
+            </button>
+        </li>
+    </ul>
+    
+    <div class="tab-content">
+        <hc-botao-options></hc-botao-options>
                 <!-- minhas impressoras -->
                 <div class="tab-pane fade show active" id="painel-impressoras" role="tabpanel"
-                     aria-labelledby="aba-impressoras">
-
-                    <section class="card hc-card hc-sombra p-3 p-md-4">
-                        <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
-                            <div>
-                                <h2 class="hc-subtitulo">Minhas Impressoras</h2>
-                                <p class="text-body-secondary mb-0">
-                                    Aqui você pode administrar as impressoras que estão em uso ou ociosas.
-                                </p>
-                            </div>
-
-                            <button type="button" class="btn hc-btn px-3"
-                                    data-bs-toggle="modal" data-bs-target="#modal-impressora">
-                                Adicionar uma impressora
-                            </button>
+                aria-labelledby="aba-impressoras">
+                
+                <section class="card hc-card hc-sombra p-3 p-md-4">
+                    <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+                        <div>
+                            <h2 class="hc-subtitulo">Minhas Impressoras</h2>
+                            <p class="text-body-secondary mb-0">
+                                Aqui você pode administrar as impressoras que estão em uso ou ociosas.
+                            </p>
                         </div>
-
-                        <ul class="list-unstyled d-grid gap-3 mb-0" id="lista-minhas-impressoras"></ul>
-
-                        <p class="text-center text-body-secondary py-4 mb-0" id="vazio-minhas-impressoras">
-                            Nenhuma impressora cadastrada ainda.
-                        </p>
-                    </section>
+                        
+                        <button type="button" class="btn hc-btn px-3"
+                        data-bs-toggle="modal" data-bs-target="#modal-impressora">
+                        Adicionar uma impressora
+                    </button>
                 </div>
-
-                <!-- solicitacoes -->
-                <div class="tab-pane fade" id="painel-solicitacoes-empresa" role="tabpanel"
-                     aria-labelledby="aba-solicitacoes-empresa">
-
-                    <section id="empresa-solicitacoes" class="card hc-card hc-sombra p-3 p-md-4">
-                        <h2 class="hc-subtitulo">Solicitações</h2>
-
-                        <ul class="nav nav-pills hc-abas mb-3" role="tablist">
-                            <li class="nav-item" role="presentation">
-                                <button class="nav-link active" id="aba-aceitar-empresa" data-bs-toggle="pill"
-                                        data-bs-target="#painel-aceitar-empresa" type="button" role="tab"
-                                        aria-controls="painel-aceitar-empresa" aria-selected="true">
-                                    Para aceitar
-                                    <span id="contador-aceitar-empresa" class="badge bg-light text-dark">0</span>
-                                </button>
-                            </li>
-                            <li class="nav-item" role="presentation">
+                
+                <section>
+                    <ul class="list-unstyled d-grid gap-3 mb-0" id="lista-minhas-impressoras"></ul>
+                </section>
+                
+                <p class="text-center text-body-secondary py-4 mb-0" id="vazio-minhas-impressoras">
+                    Nenhuma impressora cadastrada ainda.
+                </p>
+            </section>
+        </div>
+        
+        <!-- solicitacoes -->
+        <div class="tab-pane fade" id="painel-solicitacoes-empresa" role="tabpanel"
+        aria-labelledby="aba-solicitacoes-empresa">
+        
+        <section id="empresa-solicitacoes" class="card hc-card hc-sombra p-3 p-md-4">
+            <h2 class="hc-subtitulo">Solicitações</h2>
+            
+            <ul class="nav nav-pills hc-abas mb-3" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="aba-aceitar-empresa" data-bs-toggle="pill"
+                    data-bs-target="#painel-aceitar-empresa" type="button" role="tab"
+                    aria-controls="painel-aceitar-empresa" aria-selected="true">
+                    Para aceitar
+                    <span id="contador-aceitar-empresa" class="badge bg-light text-dark">0</span>
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
                                 <button class="nav-link" id="aba-producao-empresa" data-bs-toggle="pill"
                                         data-bs-target="#painel-producao-empresa" type="button" role="tab"
                                         aria-controls="painel-producao-empresa" aria-selected="false">
@@ -406,13 +548,13 @@
                     <div class="modal-body">
                         <form id="form-impressora" class="row g-3" novalidate>
 
-                            <div class="col-12 col-md-6">
-                                <label for="campo-marca" class="form-label">Marca</label>
+                            <div class="col-12 col-md-12">
+                                <label for="campo-marca" class="form-label">Nome da Impressora</label>
                                 <input type="text" class="form-control hc-input" id="campo-marca"
                                        placeholder="Digite aqui..." required>
                                 <div class="invalid-feedback">Informe a marca.</div>
                             </div>
-
+                            
                             <div class="col-12 col-md-6">
                                 <label for="campo-tipo" class="form-label">Tecnologia da Impressão</label>
                                 <select class="form-select hc-input" id="campo-tipo" required>
@@ -431,23 +573,24 @@
                             </div>
 
                             <div class="col-12 col-md-6">
-                                <label for="campo-modelo" class="form-label">Modelo da impressora</label>
-                                <input type="text" class="form-control hc-input" id="campo-modelo"
-                                       placeholder="Digite aqui..." maxlength="60" required>
-                                <div class="invalid-feedback">Informe o modelo da impressora.</div>
+                                <label for="campo-tipo" class="form-label">Material da Impressão</label>
+                                <select class="form-select hc-input" id="campo-tipo" required>
+                                    <option value="" selected disabled>Tipo</option>
+                                    <option value="FDM">FDM</option>
+                                    <option value="SLA">SLA</option>
+                                    <option value="DLP">DLP</option>
+                                    <option value="SLS">SLS</option>
+                                    <option value="DLMS">DLMS</option>
+                                    <option value="Polyjet">Polyjet</option>
+                                    <option value="EBM">EBM</option>
+                                    <option value="SLM">SLM</option>
+                                    <option value="MJF">MJF</option>
+                                </select>
+                                <div class="invalid-feedback">Escolha o tipo.</div>
                             </div>
 
-                            <div class="col-6 col-md-3">
-                                <label for="campo-temp-bico" class="form-label">Temp. máx. do bico</label>
-                                <input type="number" class="form-control hc-input" id="campo-temp-bico" placeholder="°C">
-                            </div>
 
-                            <div class="col-6 col-md-3">
-                                <label for="campo-temp-mesa" class="form-label">Temp. máx. da mesa</label>
-                                <input type="number" class="form-control hc-input" id="campo-temp-mesa" placeholder="°C">
-                            </div>
-
-                            <div class="col-12 col-md-6">
+                            <div class="col-12 col-md-12">
                                 <label class="form-label">Volume da impressão: Eixos X, Y e Z</label>
                                 <div class="row g-2">
                                     <div class="col-4">
@@ -460,18 +603,6 @@
                                         <input type="number" class="form-control hc-input" id="campo-z" placeholder="Eixo Z">
                                     </div>
                                 </div>
-                            </div>
-
-                            <div class="col-12 col-md-6">
-                                <label for="campo-nivelamento" class="form-label">Nivelamento da mesa</label>
-                                <input type="text" class="form-control hc-input" id="campo-nivelamento"
-                                       placeholder="Digite aqui...">
-                            </div>
-
-                            <div class="col-12">
-                                <label for="campo-descricao" class="form-label">Descrição elaborada da impressora</label>
-                                <textarea class="form-control hc-input" id="campo-descricao" rows="3"
-                                          placeholder="Digite aqui..."></textarea>
                             </div>
 
                             <div class="col-12 text-end">
@@ -599,6 +730,93 @@
             </div>
         </main>
     </div>
+
+    <div class="modal fade" id="modal-solicitacao" tabindex="-1" aria-labelledby="titulo-modal-solicitacao" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content hc-card border-0 rounded-4 p-2 p-md-3">
+                <div class="modal-header border-0 pb-2">
+                    <h2 class="hc-subtitulo modal-title fs-4 fw-bold" id="titulo-modal-solicitacao" style="color: #d96b00;">
+                        Formulário de solicitação
+                    </h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+
+                <div class="modal-body pt-0">
+                    <form id="form-solicitacao" class="row g-4" novalidate>
+                        <div class="col-12 col-lg-8">
+                            <div class="row g-3">
+                                
+                                <!-- Nome  -->
+                                <div class="col-12 col-md-7">
+                                    <label for="campo-produto" class="form-label fw-medium">Nome do produto</label>
+                                    <input type="text" class="form-control hc-input" id="campo-produto"
+                                        placeholder="Digite aqui..." required>
+                                    <div class="invalid-feedback">Informe o nome do produto.</div>
+                                </div>
+
+                                <!-- Prioridade -->
+                                <div class="col-12 col-md-5">
+                                    <label for="campo-prioridade" class="form-label fw-medium">Prioridade</label>
+                                    <select class="form-select hc-input" id="campo-prioridade" required>
+                                        <option value="" selected disabled>Nível</option>
+                                        <option value="baixa">Baixa</option>
+                                        <option value="media">Média</option>
+                                        <option value="alta">Alta</option>
+                                    </select>
+                                    <div class="invalid-feedback">Selecione o nível.</div>
+                                </div>
+
+                                <!-- Quantidade  -->
+                                <div class="col-12">
+                                    <label for="campo-quantidade" class="form-label fw-medium">Quantidade</label>
+                                    <input type="number" class="form-control hc-input" id="campo-quantidade"
+                                        placeholder="Digite aqui..." min="1" required>
+                                    <div class="invalid-feedback">Informe a quantidade.</div>
+                                </div>
+
+                                <!-- Descrição -->
+                                <div class="col-12">
+                                    <label for="campo-descricao" class="form-label fw-medium">Descrição elaborada sobre o produto</label>
+                                    <textarea class="form-control hc-input" id="campo-descricao" rows="4"
+                                            placeholder="Digite aqui..." required></textarea>
+                                    <div class="invalid-feedback">Descreva o produto.</div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-lg-4 d-flex flex-column justify-content-between">
+                            <div class="text-center mt-lg-4">
+                                <label for="campo-arquivo" 
+                                    class="d-flex align-items-center justify-content-center rounded-4 mx-auto shadow-sm"
+                                    style="width: 190px; height: 185px; background-color: #d96b00; cursor: pointer;">
+                                    <i class="bi bi-upload text-white" style="font-size: 3.5rem;"></i>
+                                </label>
+                                <input type="file" id="campo-arquivo" class="d-none">
+                                
+                                <label for="campo-arquivo" id="nome-arquivo-selecionado" 
+                                    class="d-block mt-2 text-decoration-underline fw-medium text-dark text-truncate px-2" 
+                                    style="cursor: pointer;">
+                                    Upload de arquivo
+                                </label>
+                            </div>
+
+                            <!-- Botão + Solicitar -->
+                            <div class="text-end mt-4">
+                                <button type="submit" class="btn hc-btn py-2 px-4 fw-semibold">
+                                    <i class="bi bi-plus-lg"></i> Solicitar
+                                </button>
+                            </div>
+
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
     
     <!-- VLibras (tradutor de Libras). O script é carregado por assets/js/acessibilidade.js -->
     <div vw class="enabled">
@@ -615,6 +833,7 @@
     <script src="../front-end/assets/js/pages/aacd/realizarSolicitacao.js"></script>
     <script src="../front-end/assets/js/pages/login/login.js"></script>
     <script src="../front-end/assets/js/router.js"></script>
+    <script src="../front-end/assets/js/components/botao-options/botao-options.js"></script>
     <!-- Acessibilidade: UserWay + VLibras -->
     <script src="../front-end/assets/js/acessibilidade.js"></script>
 </body>

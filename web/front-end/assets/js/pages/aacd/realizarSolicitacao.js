@@ -55,7 +55,9 @@
         escolher.dataset.bsTarget = "#modal-solicitacao";
     
         escolher.addEventListener("click", () => escolherImpressora(impressora, empresa));
-
+        escolher.dataset.bsToggle = "modal";
+        escolher.dataset.bsTarget = "#modal-solicitacao";
+        
         item.append(nome, tecnologia, escolher);
         return item;
     }
