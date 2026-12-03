@@ -91,6 +91,9 @@ const criarImpressora = (dados) =>
 const atualizarImpressora = (id, dados) =>
     requisitar(`/impressoras/${id}`, { metodo: "PATCH", dados, autenticada: true });
 
+const excluirImpressora = (id) =>
+    requisitar(`/impressoras/${id}`, { metodo: "DELETE", autenticada: true });
+
 // ---------- mensagens para a pessoa ----------
 const mensagens = {
     0: "Não foi possível conectar ao servidor.",

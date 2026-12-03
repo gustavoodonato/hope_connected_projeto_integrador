@@ -432,22 +432,20 @@
     </ul>
     
     <div class="tab-content">
-        <hc-botao-options></hc-botao-options>
-                <!-- minhas impressoras -->
-                <div class="tab-pane fade show active" id="painel-impressoras" role="tabpanel"
-                aria-labelledby="aba-impressoras">
-                
-                <section class="card hc-card hc-sombra p-3 p-md-4">
-                    <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
-                        <div>
-                            <h2 class="hc-subtitulo">Minhas Impressoras</h2>
-                            <p class="text-body-secondary mb-0">
-                                Aqui você pode administrar as impressoras que estão em uso ou ociosas.
-                            </p>
-                        </div>
+        <!-- minhas impressoras -->
+        <div class="tab-pane fade show active" id="painel-impressoras" role="tabpanel"
+        aria-labelledby="aba-impressoras">   
+            <section class="card hc-card hc-sombra p-3 p-md-4">
+                <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+                    <div>
+                        <h2 class="hc-subtitulo">Minhas Impressoras</h2>
+                        <p class="text-body-secondary mb-0">
+                            Aqui você pode administrar as impressoras que estão em uso ou ociosas.
+                        </p>
+                    </div>
                         
-                        <button type="button" class="btn hc-btn px-3"
-                        data-bs-toggle="modal" data-bs-target="#modal-impressora">
+                    <button type="button" class="btn hc-btn px-3"
+                    data-bs-toggle="modal" data-bs-target="#modal-impressora">
                         Adicionar uma impressora
                     </button>
                 </div>
@@ -573,9 +571,9 @@
                             </div>
 
                             <div class="col-12 col-md-6">
-                                <label for="campo-tipo" class="form-label">Material da Impressão</label>
-                                <select class="form-select hc-input" id="campo-tipo" required>
-                                    <option value="" selected disabled>Tipo</option>
+                                <label for="campo-material" class="form-label">Material da Impressão</label>
+                                <select class="form-select hc-input" id="campo-material" required>
+                                    <option value="" selected disabled>Material</option>
                                     <option value="FDM">FDM</option>
                                     <option value="SLA">SLA</option>
                                     <option value="DLP">DLP</option>

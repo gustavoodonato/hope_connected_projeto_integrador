@@ -7,6 +7,38 @@
     const lista = () => document.getElementById("lista-minhas-impressoras");
     const vazio = () => document.getElementById("vazio-minhas-impressoras");
 
+    // ---------- exclusão ----------
+    let impressoraParaExcluir = null;
+
+    // guarda qual impressora foi escolhida quando o botão "Excluir Impressora" é clicado
+    document.addEventListener("click", (e) => {
+        const botaoExcluir = e.target.closest(".btn-excluir-impressora");
+        if (!botaoExcluir) return;
+
+        const card = botaoExcluir.closest("li[data-impressora-id]");
+        impressoraParaExcluir = card ? card.dataset.impressoraId : null;
+    });
+
+    // confirma a exclusão ao clicar em "Sim, quero excluir"
+    document.addEventListener("click", async (e) => {
+        const botaoConfirmar = e.target.closest("#btn-confirmar-exclusao");
+        if (!botaoConfirmar || !impressoraParaExcluir) return;
+
+        botaoConfirmar.disabled = true;
+        const resultado = await excluirImpressora(impressoraParaExcluir);
+        botaoConfirmar.disabled = false;
+
+        if (resultado.ok) {
+            const modalEl = botaoConfirmar.closest(".modal");
+            bootstrap.Modal.getOrCreateInstance(modalEl).hide();
+            impressoraParaExcluir = null;
+            carregarMinhasImpressoras();
+        } else {
+            alert(mensagemDoBackend(resultado));
+            console.error("Erro ao excluir impressora:", resultado.status, resultado.corpo);
+        }
+    });
+
     // monta o card: nome, tecnologia, interruptor e menu "..."
     function criarCard(impressora) {
         const item = document.createElement("li");
@@ -46,7 +78,10 @@
             controle.appendChild(interruptor);
         }
 
-        item.append(nome, tecnologia, controle);
+        const opcoes = document.createElement("hc-botao-options");
+        opcoes.dataset.impressoraId = impressora.id;
+
+        item.append(nome, tecnologia, controle, opcoes);
         return item;
     }
 
