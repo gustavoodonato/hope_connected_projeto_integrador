@@ -177,34 +177,158 @@
         </main>
     </div>
 
-    <!-- tela sobre nos -->
-    <div id="sobre-nos" class="tela d-none">
-        <main>
-            <hc-navbar></hc-navbar>
+        <!-- Tela: Sobre Nós -->
+    <div id="sobre-nos" class="tela d-none min-vh-100 d-flex flex-column text-white">
+        <hc-navbar></hc-navbar>
 
-            <div class="container-fluid">
-                <div class="row">
-                    <div class="col-12 col-md-6 text-start">
-                        <h1 class="fw-bold mb-4">Sobre nós</h1>
+        <!-- Conteúdo Principal -->
+        <main class="container flex-grow-1 py-4 py-md-5">
 
-                        <p>
-                            Este site é o nosso projeto de semestre que elaboramos
-                            durante o segundo semestre no curso de Ciências da
-                            Computação no
-                            <a href="https://www.maua.br" target="_blank">
-                                Instituto Mauá de Tecnologia - IMT
-                            </a>.
-                            O objetivo educacional do projeto é nos ajudar a
-                            desenvolver habilidades técnicas relevantes que
-                            representam a base da computação e do desenvolvimento
-                            de projetos, com o intuito de nos preparar para o
-                            mercado de trabalho.
+            <!-- Bloco 1: Apresentação Principal (Hero) -->
+            <section class="row align-items-center g-4 g-lg-5 mb-5">
+                <div class="col-12 col-lg-7">
+                    <span class="badge rounded-pill bg-white text-dark px-3 py-2 mb-3 fw-semibold shadow-sm">
+                        <i class="bi bi-mortarboard-fill me-1" style="color: #BA0000;"></i>
+                        Projeto Integrador • 2º Semestre
+                    </span>
+
+                    <h1 class="display-4 fw-bold mb-4">Sobre nós</h1>
+
+                    <p class="fs-5 lh-base text-white mb-3" style="opacity: 0.95;">
+                        O <strong>Hope Connected</strong> é o projeto semestral desenvolvido por estudantes do 2º semestre de 
+                        <strong>Ciência da Computação no Instituto Mauá de Tecnologia (IMT)</strong>.
+                    </p>
+
+                    <p class="fs-6 lh-base text-white mb-4" style="opacity: 0.88;">
+                        Nosso objetivo educacional é consolidar habilidades técnicas essenciais adiquiridas durante a construção desta aplicação, que busca solucionar por meio da tecnologia
+                        problemas reais, criando uma <b><i>aplicação web</i></b> que conecta instituições de saúde 
+                        a parceiros de impressão 3D.
+                    </p>
+
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="https://maua.br" target="_blank" rel="noopener"
+                        class="btn btn-light fw-bold px-4 py-2 rounded-3 shadow-sm" style="color: #BA0000;">
+                            Conhecer o IMT
+                        </a>
+                        <a href="https://aacd.org.br" target="_blank" rel="noopener" class="btn btn-outline-light fw-semibold px-4 py-2 rounded-3">
+                            Parceria AACD
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card Destaque Lateral -->
+                <div class="col-12 col-lg-5">
+                    <div class="card hc-card hc-sombra p-4 p-md-5 text-dark bg-white">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="rounded-3 d-flex align-items-center justify-content-center text-white flex-shrink-0"
+                                style="width: 52px; height: 52px; background-color: #DA6D00;">
+                                <i class="bi bi-heart-pulse-fill fs-4"></i>
+                            </div>
+                            <div>
+                                <h2 class="fs-5 fw-bold mb-0">Tecnologia com Propósito</h2>
+                                <small class="text-body-secondary">Manufatura Aditiva na Saúde</small>
+                            </div>
+                        </div>
+
+                        <p class="text-body-secondary mb-4">
+                            Facilitamos a solicitação e produção sob demanda de órteses e dispositivos assistivos 
+                            em 3D, agilizando o atendimento e conectando empresas fabricantes a quem mais precisa.
+                        </p>
+
+                        <div class="row g-2 text-center pt-3 border-top">
+                            <div class="col-4">
+                                <span class="d-block fs-4 fw-bold" style="color: #BA0000;">2º</span>
+                                <small class="text-body-secondary">Semestre</small>
+                            </div>
+                            <div class="col-4 border-start border-end">
+                                <span class="d-block fs-4 fw-bold" style="color: #DA6D00;">3D</span>
+                                <small class="text-body-secondary">Impressão</small>
+                            </div>
+                            <div class="col-4">
+                                <span class="d-block fs-4 fw-bold" style="color: #BA0000;">IMT</span>
+                                <small class="text-body-secondary">Mauá</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="row g-4 mb-5">
+                <div class="col-12 col-md-4">
+                    <div class="card hc-card hc-sombra h-100 p-4 bg-white text-dark">
+                        <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                            style="width: 48px; height: 48px; background-color: #FFF1D6; color: #DA6D00;">
+                            <i class="bi bi-code-slash fs-4"></i>
+                        </div>
+                        <h3 class="fs-5 fw-bold mb-2">Desenvolvimento Prático</h3>
+                        <p class="text-body-secondary mb-0">
+                            Aplicação de diversas etapas de desenvolvimento de um software, juntando desenvolvimento ágil, desenvolvimento e arquitetura de back-end, bancos de dados relacionais e não
+                            relacionais, elaboração de front-end responsivo com bootstrap e JavaScript, consumo de APIs e boas práticas de UX/UI, nos permitiu elaborar esta aplicação.
+                            .
                         </p>
                     </div>
                 </div>
-            </div>
+
+                <div class="col-12 col-md-4">
+                    <div class="card hc-card hc-sombra h-100 p-4 bg-white text-dark">
+                        <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                            style="width: 48px; height: 48px; background-color: #F9D9D9; color: #BA0000;">
+                            <i class="bi bi-people-fill fs-4"></i>
+                        </div>
+                        <h3 class="fs-5 fw-bold mb-2">Impacto Social</h3>
+                        <p class="text-body-secondary mb-0">
+                            Durante o período de desenvolvimento, tivemos a oportunidade de nos conectar com o <strong>Instituto AACD</strong>, por meio de visitas e reuniões.
+                            Por meio desta oportunidade, podemos enxergar o impacto desta aplicação ao usuário final do nosso software, pessoas que precisam de auxílios especiais
+                            , tratamentos especializados e visibilidade. 
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <div class="card hc-card hc-sombra h-100 p-4 bg-white text-dark">
+                        <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                            style="width: 48px; height: 48px; background-color: #FFF1D6; color: #DA6D00;">
+                            <i class="bi bi-layers-fill fs-4"></i>
+                        </div>
+                        <h3 class="fs-5 fw-bold mb-2">Gestão de Solicitações e Impressoras</h3>
+                        <p class="text-body-secondary mb-0">
+                            Por meio do Hub, você pode realizar solicitações para as empresas que se voluntariaram a ajudar a AACD, se cadastrando no site,
+                             por meio da disponibilização suas impressoras ociosas, visando atribuir uma nova funcionalidade à elas.
+                        </p>
+                    </div>
+                </div>
+            </section>
+            <section class="card hc-card hc-sombra p-4 p-md-5 bg-white text-dark">
+                <div class="row align-items-center g-4">
+                    <div class="col-12 col-lg-6">
+                        <h2 class="hc-subtitulo fs-3 mb-2">Nossa Equipe & Tecnologias</h2>
+                        <p class="text-body-secondary mb-0">
+                            Desenvolvido de forma colaborativa pelos alunos de Ciência da Computação do Instituto Mauá de Tecnologia, 
+                            utilizando tecnologias modernas para garantir desempenho e acessibilidade.
+                        </p>
+                    </div>
+
+                    <div class="col-12 col-lg-6">
+                        <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+                            <span class="badge rounded-pill px-3 py-2 fs-6 fw-medium" style="background-color: #FFF9EC; color: #333; border: 1px solid #E5E2B7;">HTML5 & CSS3</span>
+                            <span class="badge rounded-pill px-3 py-2 fs-6 fw-medium" style="background-color: #FFF9EC; color: #333; border: 1px solid #E5E2B7;">Bootstrap 5</span>
+                            <span class="badge rounded-pill px-3 py-2 fs-6 fw-medium" style="background-color: #FFF9EC; color: #333; border: 1px solid #E5E2B7;">JavaScript (ES6+)</span>
+                            <span class="badge rounded-pill px-3 py-2 fs-6 fw-medium" style="background-color: #FFF9EC; color: #333; border: 1px solid #E5E2B7;">Python & Flask</span>
+                            <span class="badge rounded-pill px-3 py-2 fs-6 fw-medium" style="background-color: #FFF9EC; color: #333; border: 1px solid #E5E2B7;">Pytest & Pydantic</span>
+                            <span class="badge rounded-pill px-3 py-2 fs-6 fw-medium" style="background-color: #FFF9EC; color: #333; border: 1px solid #E5E2B7;">MySQL & MongoDB</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
         </main>
+
+        <!-- Rodapé -->
+        <footer class="container py-4 text-center text-white-50 small">
+            © 2026 • Hope Connected - Instituto Mauá de Tecnologia (IMT)
+        </footer>
     </div>
+
 
     <!-- tela de perfil de user -->
     <div id="perfil" class="tela d-none d-flex flex-column flex-sm-row min-vh-100">
@@ -626,6 +750,95 @@
                             </div>
                         </form>
                     </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal " id="modal-solicitacao-empresa" tabindex="-1"
+            aria-labelledby="titulo-modal-info-solicitacao" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content hc-card border-0 rounded-4 p-3 p-md-4">
+
+                    <div class="modal-header border-0 p-0 mb-3">
+                        <h2 class="hc-subtitulo modal-title fs-4 fw-bold" id="titulo-modal-info-solicitacao">
+                            Informações da solicitação
+                        </h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                    </div>
+
+                    <div class="modal-body p-0">
+                        <div class="row g-3">
+
+                            <!-- Número -->
+                            <div class="col-12 col-md-4">
+                                <label for="detalhe-numero" class="form-label fw-medium">Número da solicitação:</label>
+                                <input type="text" class="form-control hc-input text-center fw-semibold"
+                                    id="detalhe-numero" readonly>
+                            </div>
+
+                            <!-- Prioridade -->
+                            <div class="col-12 col-md-4">
+                                <label class="form-label fw-medium d-block">Prioridade da solicitação:</label>
+                                <div class="d-flex align-items-center" style="min-height: 54px;">
+                                    <span id="detalhe-prioridade" class="badge rounded-pill px-4 py-2 fs-6 fw-semibold text-white"
+                                        style="background-color: #9e1b1b; min-width: 130px;">
+                                        Alta
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Quantidade solicitada -->
+                            <div class="col-12 col-md-4">
+                                <label for="detalhe-quantidade" class="form-label fw-medium">Quantidade solicitada:</label>
+                                <input type="text" class="form-control hc-input text-center fw-semibold"
+                                    id="detalhe-quantidade" readonly>
+                            </div>
+
+                            <!-- Produto -->
+                            <div class="col-12 col-md-6">
+                                <label for="detalhe-produto" class="form-label fw-medium">Produto solicitado:</label>
+                                <input type="text" class="form-control hc-input" id="detalhe-produto" readonly>
+                            </div>
+
+                            <!-- Mandante -->
+                            <div class="col-12 col-md-6">
+                                <label for="detalhe-mandante" class="form-label fw-medium">Mandante:</label>
+                                <input type="text" class="form-control hc-input" id="detalhe-mandante" readonly>
+                            </div>
+
+                            <!-- Download do Arquivo -->
+                            <div class="col-12">
+                                <label class="form-label fw-medium">Arquivo anexado:</label>
+                                <div class="hc-input d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 py-2 px-3">
+                                    <span class="text-truncate fw-medium" id="detalhe-nome-arquivo">
+                                        <i class="bi bi-file-earmark-arrow-down me-1"></i> Nenhum arquivo
+                                    </span>
+                                    <a href="#" id="btn-baixar-arquivo" download class="btn btn-sm hc-btn px-3 py-2 text-nowrap">
+                                        <i class="bi bi-download me-1"></i> Baixar arquivo
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Descrição -->
+                            <div class="col-12">
+                                <label for="detalhe-descricao" class="form-label fw-medium">Descrição da solicitação:</label>
+                                <textarea class="form-control hc-input" id="detalhe-descricao" rows="3"
+                                        style="min-height: 90px;" readonly></textarea>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Botões de Ação -->
+                    <div class="modal-footer border-0 p-0 mt-4 d-flex justify-content-end gap-2">
+                        <button type="button" class="btn btn-outline-danger py-2 px-4 fw-semibold" id="btn-recusar-solicitacao">
+                            Recusar
+                        </button>
+                        <button type="button" class="btn hc-btn py-2 px-4 fw-semibold" id="btn-aceitar-solicitacao">
+                            Aceitar Pedido
+                        </button>
+                    </div>
+
                 </div>
             </div>
         </div>
