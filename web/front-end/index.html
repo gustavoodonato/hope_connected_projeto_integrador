@@ -297,67 +297,66 @@
             <ul class="nav nav-pills hc-abas mb-4" id="abas-empresa" role="tablist">
                 <li class="nav-item" role="presentation">
                     <button class="nav-link active" id="aba-impressoras" data-bs-toggle="pill"
-                            data-bs-target="#painel-impressoras" type="button" role="tab"
-                            aria-controls="painel-impressoras" aria-selected="true">
-                        Minhas Impressoras
-                    </button>
-                </li>
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link" id="aba-solicitacoes-empresa" data-bs-toggle="pill"
-                            data-bs-target="#painel-solicitacoes-empresa" type="button" role="tab"
-                            aria-controls="painel-solicitacoes-empresa" aria-selected="false">
-                        Visualizar Solicitações
-                    </button>
-                </li>
-            </ul>
-
-            <!-- Painéis -->
-            <div class="tab-content">
-
+                    data-bs-target="#painel-impressoras" type="button" role="tab"
+                    aria-controls="painel-impressoras" aria-selected="true">
+                    Minhas Impressoras
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="aba-solicitacoes-empresa" data-bs-toggle="pill"
+                data-bs-target="#painel-solicitacoes-empresa" type="button" role="tab"
+                aria-controls="painel-solicitacoes-empresa" aria-selected="false">
+                Visualizar Solicitações
+            </button>
+        </li>
+    </ul>
+    
+    <div class="tab-content">
+        <hc-botao-options></hc-botao-options>
                 <!-- minhas impressoras -->
                 <div class="tab-pane fade show active" id="painel-impressoras" role="tabpanel"
-                     aria-labelledby="aba-impressoras">
-
-                    <section class="card hc-card hc-sombra p-3 p-md-4">
-                        <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
-                            <div>
-                                <h2 class="hc-subtitulo">Minhas Impressoras</h2>
-                                <p class="text-body-secondary mb-0">
-                                    Aqui você pode administrar as impressoras que estão em uso ou ociosas.
-                                </p>
-                            </div>
-
-                            <button type="button" class="btn hc-btn px-3"
-                                    data-bs-toggle="modal" data-bs-target="#modal-impressora">
-                                Adicionar uma impressora
-                            </button>
+                aria-labelledby="aba-impressoras">
+                
+                <section class="card hc-card hc-sombra p-3 p-md-4">
+                    <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+                        <div>
+                            <h2 class="hc-subtitulo">Minhas Impressoras</h2>
+                            <p class="text-body-secondary mb-0">
+                                Aqui você pode administrar as impressoras que estão em uso ou ociosas.
+                            </p>
                         </div>
-
-                        <ul class="list-unstyled d-grid gap-3 mb-0" id="lista-minhas-impressoras"></ul>
-
-                        <p class="text-center text-body-secondary py-4 mb-0" id="vazio-minhas-impressoras">
-                            Nenhuma impressora cadastrada ainda.
-                        </p>
-                    </section>
+                        
+                        <button type="button" class="btn hc-btn px-3"
+                        data-bs-toggle="modal" data-bs-target="#modal-impressora">
+                        Adicionar uma impressora
+                    </button>
                 </div>
-
-                <!-- solicitacoes -->
-                <div class="tab-pane fade" id="painel-solicitacoes-empresa" role="tabpanel"
-                     aria-labelledby="aba-solicitacoes-empresa">
-
-                    <section id="empresa-solicitacoes" class="card hc-card hc-sombra p-3 p-md-4">
-                        <h2 class="hc-subtitulo">Solicitações</h2>
-
-                        <ul class="nav nav-pills hc-abas mb-3" role="tablist">
-                            <li class="nav-item" role="presentation">
-                                <button class="nav-link active" id="aba-aceitar-empresa" data-bs-toggle="pill"
-                                        data-bs-target="#painel-aceitar-empresa" type="button" role="tab"
-                                        aria-controls="painel-aceitar-empresa" aria-selected="true">
-                                    Para aceitar
-                                    <span id="contador-aceitar-empresa" class="badge bg-light text-dark">0</span>
-                                </button>
-                            </li>
-                            <li class="nav-item" role="presentation">
+                
+                <ul class="list-unstyled d-grid gap-3 mb-0" id="lista-minhas-impressoras"></ul>
+                
+                <p class="text-center text-body-secondary py-4 mb-0" id="vazio-minhas-impressoras">
+                    Nenhuma impressora cadastrada ainda.
+                </p>
+            </section>
+        </div>
+        
+        <!-- solicitacoes -->
+        <div class="tab-pane fade" id="painel-solicitacoes-empresa" role="tabpanel"
+        aria-labelledby="aba-solicitacoes-empresa">
+        
+        <section id="empresa-solicitacoes" class="card hc-card hc-sombra p-3 p-md-4">
+            <h2 class="hc-subtitulo">Solicitações</h2>
+            
+            <ul class="nav nav-pills hc-abas mb-3" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="aba-aceitar-empresa" data-bs-toggle="pill"
+                    data-bs-target="#painel-aceitar-empresa" type="button" role="tab"
+                    aria-controls="painel-aceitar-empresa" aria-selected="true">
+                    Para aceitar
+                    <span id="contador-aceitar-empresa" class="badge bg-light text-dark">0</span>
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
                                 <button class="nav-link" id="aba-producao-empresa" data-bs-toggle="pill"
                                         data-bs-target="#painel-producao-empresa" type="button" role="tab"
                                         aria-controls="painel-producao-empresa" aria-selected="false">
@@ -427,13 +426,13 @@
                     <div class="modal-body">
                         <form id="form-impressora" class="row g-3" novalidate>
 
-                            <div class="col-12 col-md-6">
-                                <label for="campo-marca" class="form-label">Marca</label>
+                            <div class="col-12 col-md-12">
+                                <label for="campo-marca" class="form-label">Nome da Impressora</label>
                                 <input type="text" class="form-control hc-input" id="campo-marca"
                                        placeholder="Digite aqui..." required>
                                 <div class="invalid-feedback">Informe a marca.</div>
                             </div>
-
+                            
                             <div class="col-12 col-md-6">
                                 <label for="campo-tipo" class="form-label">Tecnologia da Impressão</label>
                                 <select class="form-select hc-input" id="campo-tipo" required>
@@ -452,23 +451,24 @@
                             </div>
 
                             <div class="col-12 col-md-6">
-                                <label for="campo-modelo" class="form-label">Modelo da impressora</label>
-                                <input type="text" class="form-control hc-input" id="campo-modelo"
-                                       placeholder="Digite aqui..." maxlength="60" required>
-                                <div class="invalid-feedback">Informe o modelo da impressora.</div>
+                                <label for="campo-tipo" class="form-label">Material da Impressão</label>
+                                <select class="form-select hc-input" id="campo-tipo" required>
+                                    <option value="" selected disabled>Tipo</option>
+                                    <option value="FDM">FDM</option>
+                                    <option value="SLA">SLA</option>
+                                    <option value="DLP">DLP</option>
+                                    <option value="SLS">SLS</option>
+                                    <option value="DLMS">DLMS</option>
+                                    <option value="Polyjet">Polyjet</option>
+                                    <option value="EBM">EBM</option>
+                                    <option value="SLM">SLM</option>
+                                    <option value="MJF">MJF</option>
+                                </select>
+                                <div class="invalid-feedback">Escolha o tipo.</div>
                             </div>
 
-                            <div class="col-6 col-md-3">
-                                <label for="campo-temp-bico" class="form-label">Temp. máx. do bico</label>
-                                <input type="number" class="form-control hc-input" id="campo-temp-bico" placeholder="°C">
-                            </div>
 
-                            <div class="col-6 col-md-3">
-                                <label for="campo-temp-mesa" class="form-label">Temp. máx. da mesa</label>
-                                <input type="number" class="form-control hc-input" id="campo-temp-mesa" placeholder="°C">
-                            </div>
-
-                            <div class="col-12 col-md-6">
+                            <div class="col-12 col-md-12">
                                 <label class="form-label">Volume da impressão: Eixos X, Y e Z</label>
                                 <div class="row g-2">
                                     <div class="col-4">
@@ -481,18 +481,6 @@
                                         <input type="number" class="form-control hc-input" id="campo-z" placeholder="Eixo Z">
                                     </div>
                                 </div>
-                            </div>
-
-                            <div class="col-12 col-md-6">
-                                <label for="campo-nivelamento" class="form-label">Nivelamento da mesa</label>
-                                <input type="text" class="form-control hc-input" id="campo-nivelamento"
-                                       placeholder="Digite aqui...">
-                            </div>
-
-                            <div class="col-12">
-                                <label for="campo-descricao" class="form-label">Descrição elaborada da impressora</label>
-                                <textarea class="form-control hc-input" id="campo-descricao" rows="3"
-                                          placeholder="Digite aqui..."></textarea>
                             </div>
 
                             <div class="col-12 text-end">
@@ -636,6 +624,7 @@
     <script src="../front-end/assets/js/pages/aacd/realizarSolicitacao.js"></script>
     <script src="../front-end/assets/js/pages/login/login.js"></script>
     <script src="../front-end/assets/js/router.js"></script>
+    <script src="../front-end/assets/js/components/botao-options/botao-options.js"></script>
     <!-- Acessibilidade: UserWay + VLibras -->
     <script src="../front-end/assets/js/acessibilidade.js"></script>
 </body>
