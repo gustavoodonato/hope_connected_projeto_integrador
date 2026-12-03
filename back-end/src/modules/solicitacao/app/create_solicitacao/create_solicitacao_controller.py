@@ -17,11 +17,12 @@ class CreateSolicitacaoController:
         try:
             requester_id = requester_id_obrigatorio(request.data)
             nome_peca = texto_obrigatorio(request.data, "nome_peca")
-            material_requerido = texto_obrigatorio(request.data, "material_requerido")
+            material_requerido = texto_opcional(request.data, "material_requerido")
             quantidade = inteiro_opcional(request.data, "quantidade")
             prioridade = enum_opcional(request.data, "prioridade", PrioridadeSolicitacaoEnum)
             descricao = texto_opcional(request.data, "descricao")
             arquivo = arquivo_obrigatorio(request.files, "arquivo_3d")
+            id_impressora = inteiro_opcional(request.data, "id_impressora")
 
             solicitacao = self.usecase(
                 requester_id=requester_id,
@@ -32,6 +33,7 @@ class CreateSolicitacaoController:
                 quantidade=quantidade if quantidade is not None else 1,
                 prioridade=prioridade if prioridade is not None else PrioridadeSolicitacaoEnum.MEDIA,
                 descricao=descricao,
+                id_impressora=id_impressora
             )
 
             return Created(CreateSolicitacaoViewmodel(solicitacao).to_dict())

@@ -4,6 +4,7 @@ from pydantic import ValidationError
 from src.shared.domain.entities.arquivo3d import Arquivo3D
 from src.shared.domain.entities.solicitacao import Solicitacao
 from src.shared.domain.enums.prioridade_solicitacao_enum import PrioridadeSolicitacaoEnum
+from src.shared.domain.enums.status_disponibilidade_enum import StatusDisponibilidadeEnum
 from src.shared.domain.enums.role_enum import RoleEnum
 from src.shared.domain.repositories.arquivo_storage_interface import IArquivoStorage, gerar_chave_armazenamento
 from src.shared.domain.repositories.solicitacao_repository_interface import ISolicitacaoRepository
@@ -14,16 +15,18 @@ from src.shared.helpers.solicitcao_acess import buscar_requester
 
 
 class CreateSolicitacaoUsecase:
-    def __init__(self, user_repo: IUserRepository, solicitacao_repo: ISolicitacaoRepository,
-                 arquivo_storage: IArquivoStorage):
+    def __init__(self, user_repo, solicitacao_repo, impressora_repo, arquivo_storage):
         self.user_repo = user_repo
         self.solicitacao_repo = solicitacao_repo
+        self.impressora_repo = impressora_repo
         self.arquivo_storage = arquivo_storage
 
-    def __call__(self, requester_id: int, nome_peca: str, material_requerido: str,
-                 nome_arquivo: str, conteudo_arquivo: bytes, quantidade: int = 1,
+    def __call__(self, requester_id: int, nome_peca: str,
+                 nome_arquivo: str, conteudo_arquivo: bytes,
+                 material_requerido: Optional[str] = None, quantidade: int = 1,
                  prioridade: PrioridadeSolicitacaoEnum = PrioridadeSolicitacaoEnum.MEDIA,
-                 descricao: Optional[str] = None) -> Solicitacao:
+                 descricao: Optional[str] = None,
+                 id_impressora: Optional[int] = None) -> Solicitacao:
         requester = buscar_requester(self.user_repo, requester_id)
 
         if requester.role != RoleEnum.AACD:
@@ -42,6 +45,7 @@ class CreateSolicitacaoUsecase:
         except ValidationError as err:
             loc = err.errors()[0]["loc"]
             raise EntityError(str(loc[0]) if loc else "arquivo_3d") from err
+
         solicitacao = Solicitacao(
             id_usuario_solicitante=requester.id,
             nome_peca=nome_peca,
@@ -54,7 +58,16 @@ class CreateSolicitacaoUsecase:
 
         self.arquivo_storage.salvar(arquivo.chave_armazenamento, conteudo_arquivo)
         try:
-            return self.solicitacao_repo.create_solicitacao(solicitacao)
+            criada = self.solicitacao_repo.create_solicitacao(solicitacao)
         except Exception:
             self.arquivo_storage.deletar(arquivo.chave_armazenamento)
             raise
+
+        # novo: marca a impressora como em uso depois que a solicitação foi gravada
+        if id_impressora is not None:
+            self.impressora_repo.update_impressora(
+                id_impressora,
+                status_disponibilidade=StatusDisponibilidadeEnum.EM_USO,
+            )
+
+        return criada

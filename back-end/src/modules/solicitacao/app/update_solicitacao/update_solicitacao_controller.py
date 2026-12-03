@@ -1,6 +1,7 @@
 from src.modules.solicitacao.app.update_solicitacao.update_solicitacao_usecase import UpdateSolicitacaoUsecase
 from src.modules.solicitacao.app.update_solicitacao.update_solicitacao_viewmodel import UpdateSolicitacaoViewmodel
 from src.shared.domain.enums.prioridade_solicitacao_enum import PrioridadeSolicitacaoEnum
+from src.shared.domain.enums.status_solicitacao_enum import StatusSolicitacaoEnum
 from src.shared.domain.helpers.external_interfaces.external_interface import IRequest, IResponse
 from src.shared.domain.helpers.external_interfaces.http_codes import BadRequest, Conflict, Forbidden, InternalServerError, NotFound, OK, Unauthorized
 from src.shared.helpers.controller_utils import enum_opcional, inteiro_obrigatorio, inteiro_opcional, requester_id_obrigatorio, texto_opcional
@@ -14,6 +15,7 @@ class UpdateSolicitacaoController:
 
     def __call__(self, request: IRequest) -> IResponse:
         try:
+            print("DATA:", request.data)
             solicitacao_id = inteiro_obrigatorio(request.data, "solicitacao_id")
             requester_id = requester_id_obrigatorio(request.data)
             nome_peca = texto_opcional(request.data, "nome_peca")
@@ -21,11 +23,12 @@ class UpdateSolicitacaoController:
             quantidade = inteiro_opcional(request.data, "quantidade")
             prioridade = enum_opcional(request.data, "prioridade", PrioridadeSolicitacaoEnum)
             descricao = texto_opcional(request.data, "descricao")
+            status = enum_opcional(request.data, "status", StatusSolicitacaoEnum)
 
             if (nome_peca is None and material_requerido is None and quantidade is None
-                    and prioridade is None and descricao is None):
+                    and prioridade is None and descricao is None and status is None):
                 raise MissingParameters(
-                    "nome_peca, material_requerido, quantidade, prioridade ou descricao")
+                    "nome_peca, material_requerido, quantidade, prioridade, descricao ou status")
 
             solicitacao = self.usecase(
                 solicitacao_id=solicitacao_id,
@@ -35,6 +38,7 @@ class UpdateSolicitacaoController:
                 quantidade=quantidade,
                 prioridade=prioridade,
                 descricao=descricao,
+                status=status,
             )
 
             return OK(UpdateSolicitacaoViewmodel(solicitacao).to_dict())

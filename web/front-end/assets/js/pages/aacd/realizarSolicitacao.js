@@ -53,19 +53,19 @@
 
         escolher.dataset.bsToggle = "modal";
         escolher.dataset.bsTarget = "#modal-solicitacao";
-    
-        escolher.addEventListener("click", () => escolherImpressora(impressora, empresa));
-        escolher.dataset.bsToggle = "modal";
-        escolher.dataset.bsTarget = "#modal-solicitacao";
+        escolher.dataset.empresaId = empresa.id;
+        escolher.dataset.impressoraId = impressora.id;
         
         item.append(nome, tecnologia, escolher);
         return item;
     }
-
-    // clicar "Escolher Impressora"
-    function escolherImpressora(impressora, empresa) {
-        console.log("Impressora escolhida:", impressora.id, "da empresa", empresa.id);
-        // aqui entra o próximo passo do fluxo de solicitação
+    
+    // mostra o aviso verde no canto da tela
+    function mostrarSucesso(texto) {
+        const toastEl = document.getElementById("toast-sucesso");
+        if (!toastEl) return;
+        document.getElementById("toast-sucesso-texto").textContent = texto;
+        bootstrap.Toast.getOrCreateInstance(toastEl, { delay: 4000 }).show();
     }
     
     // ---------- tela lista-impressoras-empresa ----------
@@ -108,11 +108,117 @@
         botao.dataset.empresaId = empresa.id;
         botao.textContent = "Carregando...";
 
-        // abre a tela com as impressoras da empresa
         botao.addEventListener("click", () => abrirListaImpressoras(empresa));
 
         atualizarBotao(botao, empresa.id);
         return botao;
+    }
+    // ---------- modal de solicitação ----------
+    const modalSolicitacao = document.getElementById("modal-solicitacao");
+    const formSolicitacao = document.getElementById("form-solicitacao");
+    let empresaSelecionada = null;
+    let impressoraSelecionada = null;
+
+    if (modalSolicitacao && formSolicitacao) {
+        const campo = (id) => document.getElementById(id);
+
+        const caixaErro = document.createElement("div");
+        caixaErro.className = "alert alert-danger d-none mb-0 mt-3";
+        formSolicitacao.querySelector(".text-end").before(caixaErro);
+
+        function limparErros() {
+            formSolicitacao.querySelectorAll(".is-invalid").forEach((c) => c.classList.remove("is-invalid"));
+            caixaErro.classList.add("d-none");
+        }
+
+        function mostrarErro(texto) {
+            caixaErro.textContent = texto;
+            caixaErro.classList.remove("d-none");
+        }
+
+        function mensagemDoBackend(resultado) {
+            const corpo = resultado.corpo;
+            const texto = typeof corpo === "string" ? corpo : corpo && (corpo.message || corpo.error);
+            return texto || mensagemDeErro(resultado);
+        }
+
+        modalSolicitacao.addEventListener("show.bs.modal", (event) => {
+            const botao = event.relatedTarget;
+            empresaSelecionada = botao ? botao.dataset.empresaId : null;
+            impressoraSelecionada = botao ? botao.dataset.impressoraId : null;
+        });
+
+        campo("campo-arquivo").addEventListener("change", (e) => {
+            const EXTENSOES_ACEITAS = [".stl", ".obj", ".3mf", ".step"];
+            const arquivo = e.target.files[0];
+            if (arquivo) {
+                const ext = arquivo.name.slice(arquivo.name.lastIndexOf(".")).toLowerCase();
+                if (!EXTENSOES_ACEITAS.includes(ext)) {
+                    mostrarErro(`Formato não aceito. Use: ${EXTENSOES_ACEITAS.join(", ")}`);
+                    e.target.value = "";
+                    campo("nome-arquivo-selecionado").textContent = "Upload de arquivo";
+                    return;
+                }
+            }
+            limparErros();
+            campo("nome-arquivo-selecionado").textContent = arquivo ? arquivo.name : "Upload de arquivo";
+        });
+
+        formSolicitacao.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            limparErros();
+
+            const produto = campo("campo-produto");
+            const prioridade = campo("campo-prioridade");
+            const quantidade = campo("campo-quantidade");
+            const descricao = campo("campo-descricao");
+            const arquivo = campo("campo-arquivo").files[0];
+
+            let valido = true;
+            if (!produto.value.trim()) { produto.classList.add("is-invalid"); valido = false; }
+            if (!prioridade.value)     { prioridade.classList.add("is-invalid"); valido = false; }
+            const qtd = Number(quantidade.value);
+            if (!Number.isInteger(qtd) || qtd < 1) { quantidade.classList.add("is-invalid"); valido = false; }
+            if (!arquivo) { mostrarErro("Anexe o arquivo 3D."); valido = false; }
+            if (!valido) return;
+
+            // nomes lidos pelo controller; material_requerido fica de fora (back-end grava None)
+            const dados = new FormData();
+            dados.append("nome_peca", produto.value.trim());
+            dados.append("quantidade", String(qtd));
+            dados.append("prioridade", prioridade.value);
+            dados.append("id_impressora", impressoraSelecionada);
+            if (descricao.value.trim()) dados.append("descricao", descricao.value.trim());
+            dados.append("arquivo_3d", arquivo);
+
+            const botao = formSolicitacao.querySelector("button[type='submit']");
+            botao.disabled = true;
+
+            try {
+                const resultado = await criarSolicitacao(dados);
+
+                if (resultado.ok) {
+                    formSolicitacao.reset();
+                    campo("nome-arquivo-selecionado").textContent = "Upload de arquivo";
+                    bootstrap.Modal.getOrCreateInstance(modalSolicitacao).hide();
+
+                    irPara("inicio");   // vem do login.js (window.irPara): volta à área do AACD
+                    mostrarSucesso("Solicitação enviada com sucesso!");
+                    return;
+                }
+
+                mostrarErro(mensagemDoBackend(resultado));
+                console.error("Erro ao criar solicitação:", resultado.status, resultado.corpo);
+            } finally {
+                botao.disabled = false;
+            }
+        });
+
+        modalSolicitacao.addEventListener("hidden.bs.modal", () => {
+            formSolicitacao.reset();
+            limparErros();
+            empresaSelecionada = null;
+        });
     }
 
     // única função que fica visível para os outros arquivos

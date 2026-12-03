@@ -14,6 +14,8 @@
         const alvo = document.getElementById(id);
         if (alvo) alvo.classList.remove("d-none");
         window.scrollTo(0, 0);
+
+        if (id === "perfil" && window.carregarPerfil) window.carregarPerfil();
     }
 
     // ---------- mensagens de erro ----------

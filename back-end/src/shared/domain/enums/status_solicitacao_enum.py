@@ -5,3 +5,4 @@ class StatusSolicitacaoEnum(str, Enum):
     EM_PRODUCAO = "Em Produção"
     CONCLUIDO = "Concluído"
     CANCELADO = "Cancelado"
+    RECUSADA = "Recusada"

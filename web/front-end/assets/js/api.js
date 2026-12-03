@@ -26,8 +26,9 @@ const Sessao = {
 };
 
 async function requisitar(caminho, { metodo = "GET", dados = null, autenticada = false } = {}) {
+    const ehFormData = dados instanceof FormData;
     const headers = {};
-    if (dados !== null) headers["Content-Type"] = "application/json";
+    if (dados !== null && !ehFormData) headers["Content-Type"] = "application/json";
     if (autenticada) {
         const token = Sessao.token();
         if (token) headers["Authorization"] = `Bearer ${token}`;
@@ -38,7 +39,7 @@ async function requisitar(caminho, { metodo = "GET", dados = null, autenticada =
         resposta = await fetch(`${API_URL}${caminho}`, {
             method: metodo,
             headers,
-            body: dados !== null ? JSON.stringify(dados) : undefined,
+            body: dados === null ? undefined : (ehFormData ? dados : JSON.stringify(dados)),
         });
     } catch (e) {
         return { ok: false, status: 0, corpo: null };
@@ -93,6 +94,54 @@ const atualizarImpressora = (id, dados) =>
 
 const excluirImpressora = (id) =>
     requisitar(`/impressoras/${id}`, { metodo: "DELETE", autenticada: true });
+
+// ---------- rotas de solicitações ----------
+const criarSolicitacao = (formData) =>
+    requisitar("/solicitacoes", { metodo: "POST", dados: formData, autenticada: true });
+
+const listarMinhasSolicitacoes = (escopo) =>
+    requisitar(escopo ? `/solicitacoes?escopo=${encodeURIComponent(escopo)}` : "/solicitacoes", { autenticada: true });
+
+const atualizarSolicitacao = (id, dados) =>
+    requisitar(`/solicitacoes/${id}`, { metodo: "PATCH", dados, autenticada: true });   // rota suposta
+
+const listarSolicitacoesEmpresa = () =>
+    requisitar("/solicitacoes", { autenticada: true });   // back-end filtra pelo token
+
+const listarSolicitacoesAceitas = () =>
+    requisitar("/solicitacoes?escopo=aceitas", { autenticada: true });
+
+async function baixarArquivoSolicitacao(id) {
+    const token = Sessao.token();
+    let resposta;
+    try {
+        resposta = await fetch(`${API_URL}/solicitacoes/${id}/arquivo`, {
+            headers: token ? { Authorization: `Bearer ${token}` } : {},
+        });
+    } catch (e) {
+        return { ok: false, status: 0, blob: null };
+    }
+
+    if (resposta.status === 401) {
+        Sessao.limpar();
+        document.dispatchEvent(new CustomEvent("hc:sessao-expirada"));
+    }
+    return { ok: resposta.ok, status: resposta.status, blob: resposta.ok ? await resposta.blob() : null };
+}
+
+const responderSolicitacao = (id, aceitar) =>
+    requisitar(`/solicitacoes/${id}`, {
+        metodo: "PATCH",
+        dados: { status: aceitar ? "Em Produção" : "Recusada" },
+        autenticada: true,
+    });
+
+const concluirSolicitacao = (id) =>
+    requisitar(`/solicitacoes/${id}`, {
+        metodo: "PATCH",
+        dados: { status: "Concluído" },
+        autenticada: true,
+    });
 
 // ---------- mensagens para a pessoa ----------
 const mensagens = {

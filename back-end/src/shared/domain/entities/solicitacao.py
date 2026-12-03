@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import Optional
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 from src.shared.domain.enums.prioridade_solicitacao_enum import PrioridadeSolicitacaoEnum
 from src.shared.domain.enums.status_solicitacao_enum import StatusSolicitacaoEnum
@@ -39,9 +40,9 @@ class Solicitacao(BaseModel):
         max_length=150
     )
 
-    material_requerido: str = Field(
-        ...,
-        max_length=60
+    material_requerido: Optional[str] = Field(
+        default=None,
+        max_length=60,
     )
 
     quantidade: int = Field(
@@ -70,10 +71,20 @@ class Solicitacao(BaseModel):
         default_factory=datetime.now
     )
 
-    @field_validator('nome_peca', 'material_requerido')
+    material_requerido: Optional[str] = None
+
+    @field_validator('nome_peca')
     @classmethod
-    def validar_texto_obrigatorio(cls, v: str) -> str:
+    def validar_nome_peca(cls, v: str) -> str:
         v = v.strip()
         if not v:
             raise ValueError("campo de texto não pode ser vazio")
         return v
+
+    @field_validator('material_requerido')
+    @classmethod
+    def validar_material_requerido(cls, v: Optional[str]) -> Optional[str]:
+        if v is None:
+            return None
+        v = v.strip()
+        return v or None
