@@ -730,6 +730,93 @@
             </div>
         </main>
     </div>
+
+    <div class="modal fade" id="modal-solicitacao" tabindex="-1" aria-labelledby="titulo-modal-solicitacao" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content hc-card border-0 rounded-4 p-2 p-md-3">
+                <div class="modal-header border-0 pb-2">
+                    <h2 class="hc-subtitulo modal-title fs-4 fw-bold" id="titulo-modal-solicitacao" style="color: #d96b00;">
+                        Formulário de solicitação
+                    </h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+
+                <div class="modal-body pt-0">
+                    <form id="form-solicitacao" class="row g-4" novalidate>
+                        <div class="col-12 col-lg-8">
+                            <div class="row g-3">
+                                
+                                <!-- Nome  -->
+                                <div class="col-12 col-md-7">
+                                    <label for="campo-produto" class="form-label fw-medium">Nome do produto</label>
+                                    <input type="text" class="form-control hc-input" id="campo-produto"
+                                        placeholder="Digite aqui..." required>
+                                    <div class="invalid-feedback">Informe o nome do produto.</div>
+                                </div>
+
+                                <!-- Prioridade -->
+                                <div class="col-12 col-md-5">
+                                    <label for="campo-prioridade" class="form-label fw-medium">Prioridade</label>
+                                    <select class="form-select hc-input" id="campo-prioridade" required>
+                                        <option value="" selected disabled>Nível</option>
+                                        <option value="baixa">Baixa</option>
+                                        <option value="media">Média</option>
+                                        <option value="alta">Alta</option>
+                                    </select>
+                                    <div class="invalid-feedback">Selecione o nível.</div>
+                                </div>
+
+                                <!-- Quantidade  -->
+                                <div class="col-12">
+                                    <label for="campo-quantidade" class="form-label fw-medium">Quantidade</label>
+                                    <input type="number" class="form-control hc-input" id="campo-quantidade"
+                                        placeholder="Digite aqui..." min="1" required>
+                                    <div class="invalid-feedback">Informe a quantidade.</div>
+                                </div>
+
+                                <!-- Descrição -->
+                                <div class="col-12">
+                                    <label for="campo-descricao" class="form-label fw-medium">Descrição elaborada sobre o produto</label>
+                                    <textarea class="form-control hc-input" id="campo-descricao" rows="4"
+                                            placeholder="Digite aqui..." required></textarea>
+                                    <div class="invalid-feedback">Descreva o produto.</div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-lg-4 d-flex flex-column justify-content-between">
+                            <div class="text-center mt-lg-4">
+                                <label for="campo-arquivo" 
+                                    class="d-flex align-items-center justify-content-center rounded-4 mx-auto shadow-sm"
+                                    style="width: 190px; height: 185px; background-color: #d96b00; cursor: pointer;">
+                                    <i class="bi bi-upload text-white" style="font-size: 3.5rem;"></i>
+                                </label>
+                                <input type="file" id="campo-arquivo" class="d-none">
+                                
+                                <label for="campo-arquivo" id="nome-arquivo-selecionado" 
+                                    class="d-block mt-2 text-decoration-underline fw-medium text-dark text-truncate px-2" 
+                                    style="cursor: pointer;">
+                                    Upload de arquivo
+                                </label>
+                            </div>
+
+                            <!-- Botão + Solicitar -->
+                            <div class="text-end mt-4">
+                                <button type="submit" class="btn hc-btn py-2 px-4 fw-semibold">
+                                    <i class="bi bi-plus-lg"></i> Solicitar
+                                </button>
+                            </div>
+
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
     
     <!-- VLibras (tradutor de Libras). O script é carregado por assets/js/acessibilidade.js -->
     <div vw class="enabled">
