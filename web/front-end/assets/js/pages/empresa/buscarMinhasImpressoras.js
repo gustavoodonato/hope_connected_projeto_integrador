@@ -126,3 +126,4 @@ document.querySelectorAll('.btn-editar-impressora').forEach(botao => {
         // Aqui você pode preencher os inputs com os dados da impressora selecionada
     });
 });
+

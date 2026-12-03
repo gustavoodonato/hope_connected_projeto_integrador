@@ -211,45 +211,96 @@
         <hc-sidebar></hc-sidebar>
 
         <main class="flex-grow-1 p-3 p-md-4 hc-conteudo">
-            <section class="card hc-card hc-sombra p-3 p-md-4">
+            <section class="card hc-card hc-sombra p-3 p-md-4 mb-4">
                 <h1 class="titulo-perfil fs-1 fw-bold">Seu Perfil</h1>
-                <p class="text-body-secondary mb-3">
+                <p class="text-body-secondary mb-5">
                     Aqui, você pode visualizar suas informações e alterá-las quando quiser!
                 </p>
 
-                <div class="mb-3 fs-5">
-                    <label id="info-perfil" class="fs-4 fw-bold">Nome de usuário</label>
-                    <p class="text-body-secondary"></p>
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label class="painel-info-perfil fs-5 fw-bold d-block">Nome de usuário</label>
+                        <p class="text-body-secondary mb-0" id="view-perfil">IMT - Instituto Mauá de Tecnologia</p>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label class="painel-info-perfil fs-5 fw-bold d-block">E-mail</label>
+                        <p class="text-body-secondary mb-0" id="view-email">fablab.imt@maua.br</p>
+                    </div>
+
+                    <div class="col-12 col-md-6 apenas-empresa d-none">
+                        <label class="painel-info-perfil fs-5 fw-bold d-block">Telefone</label>
+                        <p class="text-body-secondary mb-0" id="view-telefone">(11) 22222-3333</p>
+                    </div>
                 </div>
 
-                <div class="mb-3 fs-5">
-                    <label id="info-perfil" class="fs-4 fw-bold">E-mail</label>
-                    <p></p>
+                <button type="button" class="btn hc-btn px-3 mt-4 align-self-end"
+                    data-bs-toggle="modal" data-bs-target="#modal-atualizar-conta">
+                    Atualizar Dados da Conta
+                </button>
+            </section>
+
+
+            <section class="card hc-card hc-sombra p-3 p-md-4 painel-info-empresa d-none">
+                <h2 class="painel-info-perfil fs-4 fw-bold">Endereço</h2>
+                <p class="text-body-secondary mb-5">
+                    Aqui estão suas informações do endereço da sua empresa, você também pode alterá-las!
+                </p>
+
+                <div class="row g-3">
+                    <div class="col-12 col-md-5">
+                        <label class="painel-info-perfil fs-5 fw-bold d-block">Rua</label>
+                        <p class="text-body-secondary mb-0" id="view-rua">Rua X</p>
+                    </div>
+
+                    <div class="col-6 col-md-3">
+                        <label class="painel-info-perfil fs-5 fw-bold d-block">Número</label>
+                        <p class="text-body-secondary mb-0" id="view-numero">323</p>
+                    </div>
+
+                    <div class="col-6 col-md-4">
+                        <label class="painel-info-perfil fs-5 fw-bold d-block">Bairro</label>
+                        <p class="text-body-secondary mb-0" id="view-bairro">Bairro X</p>
+                    </div>
+
+                    <div class="col-12 col-md-5">
+                        <label class="painel-info-perfil fs-5 fw-bold d-block">Cidade</label>
+                        <p class="text-body-secondary mb-0" id="view-cidade">São Paulo</p>
+                    </div>
+
+                    <div class="col-4 col-md-3">
+                        <label class="painel-info-perfil fs-5 fw-bold d-block">UF</label>
+                        <p class="text-body-secondary mb-0" id="view-uf">SP</p>
+                    </div>
+
+                    <div class="col-8 col-md-4">
+                        <label class="painel-info-perfil fs-5 fw-bold d-block">CEP</label>
+                        <p class="text-body-secondary mb-0" id="view-cep">12345-000</p>
+                    </div>
                 </div>
 
-                <button type="button" class="btn hc-btn px-3 align-self-end"
-                    data-bs-toggle="modal" data-bs-target="#modal-atualizar-informacoes">
-                    Atualizar Informações
+                <button type="button" class="btn hc-btn px-3 mt-4 align-self-end"
+                    data-bs-toggle="modal" data-bs-target="#modal-atualizar-endereco">
+                    Atualizar Endereço
                 </button>
             </section>
         </main>
     </div>
 
-    <div class="modal fade" id="modal-atualizar-informacoes" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
+    <div class="modal fade" id="modal-atualizar-conta" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content hc-card">
-                
                 <div class="modal-header">
-                    <h5 class="modal-title fw-bold">Atualizar Informações</h5>
+                    <h5 class="modal-title fw-bold">Atualizar Dados da Conta</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
                 </div>
 
                 <div class="modal-body">
-                    <form id="modal-atualizar-perfil" class="row g-3" novalidate>
+                    <form id="form-atualizar-conta" class="row g-3" novalidate>
                         <div class="col-12">
                             <label for="campo-nome" class="form-label">Nome</label>
                             <input type="text" class="form-control hc-input" id="campo-nome"
-                                placeholder="Digite aqui...">
+                                placeholder="Digite aqui..." required>
                             <div class="invalid-feedback">Informe o nome.</div>
                         </div>
 
@@ -260,16 +311,23 @@
                             <div class="invalid-feedback">Informe o e-mail.</div>
                         </div>
 
-                        <div class="col-12">
-                            <label for="campo-senha" class="form-label">Senha</label>
-                            <input type="password" class="form-control hc-input" id="campo-senha" 
-                                placeholder="Informe a senha...">
+                        <div class="col-12 apenas-empresa d-none">
+                            <label for="campo-telefone" class="form-label">Telefone</label>
+                            <input type="tel" class="form-control hc-input" id="campo-telefone"
+                                placeholder="(11) 99999-9999">
                         </div>
 
                         <div class="col-12">
-                            <label for="campo-confirmar-senha" class="form-label">Confirmar senha</label>
+                            <label for="campo-senha" class="form-label">Nova Senha</label>
+                            <input type="password" class="form-control hc-input" id="campo-senha" 
+                                placeholder="Informe a nova senha...">
+                        </div>
+
+                        <div class="col-12">
+                            <label for="campo-confirmar-senha" class="form-label">Confirmar Senha</label>
                             <input type="password" class="form-control hc-input" id="campo-confirmar-senha" 
-                                placeholder="Informe a senha...">
+                                placeholder="Confirme a nova senha...">
+                            <div class="invalid-feedback">As senhas não coincidem.</div>
                         </div>
 
                         <div class="col-12 text-end mt-4">
@@ -279,9 +337,71 @@
                             </button>
                         </div>
                     </form>
+                </div>
+            </div>
+        </div>
+    </div>
 
+    <div class="modal fade" id="modal-atualizar-endereco" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content hc-card">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Atualizar Endereço</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
                 </div>
 
+                <div class="modal-body">
+                    <form id="form-atualizar-endereco" class="row g-3" novalidate>
+                        <div class="col-12">
+                            <label for="campo-cep" class="form-label">CEP</label>
+                            <input type="text" class="form-control hc-input" id="campo-cep"
+                                placeholder="00000-000" maxlength="9" required>
+                            <div class="invalid-feedback">Informe o CEP.</div>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="campo-rua" class="form-label">Rua</label>
+                            <input type="text" class="form-control hc-input" id="campo-rua"
+                                placeholder="Digite a rua..." required>
+                            <div class="invalid-feedback">Informe a rua.</div>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="campo-numero" class="form-label">Número</label>
+                            <input type="text" class="form-control hc-input" id="campo-numero"
+                                placeholder="Digite o número..." required>
+                            <div class="invalid-feedback">Informe o número.</div>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="campo-bairro" class="form-label">Bairro</label>
+                            <input type="text" class="form-control hc-input" id="campo-bairro"
+                                placeholder="Digite o bairro..." required>
+                            <div class="invalid-feedback">Informe o bairro.</div>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="campo-cidade" class="form-label">Cidade</label>
+                            <input type="text" class="form-control hc-input" id="campo-cidade"
+                                placeholder="Digite a cidade..." required>
+                            <div class="invalid-feedback">Informe a cidade.</div>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="campo-uf" class="form-label">UF</label>
+                            <input type="text" class="form-control hc-input" id="campo-uf"
+                                placeholder="Ex: SP" maxlength="2" required>
+                            <div class="invalid-feedback">Informe a UF.</div>
+                        </div>
+
+                        <div class="col-12 text-end mt-4">
+                            <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">Cancelar</button>
+                            <button type="submit" class="btn hc-btn py-2 px-4">
+                                <i class="bi bi-check-lg"></i> Atualizar Endereço
+                            </button>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
@@ -332,7 +452,9 @@
                     </button>
                 </div>
                 
-                <ul class="list-unstyled d-grid gap-3 mb-0" id="lista-minhas-impressoras"></ul>
+                <section>
+                    <ul class="list-unstyled d-grid gap-3 mb-0" id="lista-minhas-impressoras"></ul>
+                </section>
                 
                 <p class="text-center text-body-secondary py-4 mb-0" id="vazio-minhas-impressoras">
                     Nenhuma impressora cadastrada ainda.
