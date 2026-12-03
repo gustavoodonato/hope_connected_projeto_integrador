@@ -112,6 +112,7 @@
     // busca as impressoras da empresa logada e desenha a lista
     async function carregarMinhasImpressoras() {
         const ul = lista();
+        
         const aviso = vazio();
         if (!ul || !aviso) return;
 
@@ -127,6 +128,7 @@
         }
 
         const impressoras = resultado.corpo.impressoras || [];
+        window.impressorasCarregadas = impressoras;
 
         aviso.textContent = "Nenhuma impressora cadastrada ainda.";
         aviso.classList.toggle("d-none", impressoras.length > 0);

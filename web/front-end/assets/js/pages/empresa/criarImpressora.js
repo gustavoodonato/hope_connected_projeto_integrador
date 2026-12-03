@@ -11,11 +11,9 @@
         caixaErro.classList.add("d-none");
     }
 
-    // marca o campo em vermelho e, se houver .invalid-feedback ao lado, troca o texto
-    function marcarInvalido(el, texto) {
-        el.classList.add("is-invalid");
-        const feedback = el.parentElement.querySelector(".invalid-feedback");
-        if (feedback && texto) feedback.textContent = texto;
+    function mostrarErro(texto) {
+        caixaErro.textContent = texto;
+        caixaErro.classList.remove("d-none");
     }
 
     // usa a mensagem do back-end (ex.: "Field tecnologia is not valid") quando existir
@@ -29,16 +27,16 @@
         event.preventDefault();
         limparErros();
 
-        const marca = campo("campo-marca");
+        const nome = campo("campo-marca");
         const tipo = campo("campo-tipo");
-        const modelo = campo("campo-modelo");
-        const eixos = { x: campo("campo-x"), y: campo("campo-y"), z: campo("campo-z") };
+        const material = campo("campo-material");
+        const eixos = { x_mm: campo("campo-x"), y_mm: campo("campo-y"), z_mm: campo("campo-z") };
 
         // validação rápida no front (o back-end valida de novo)
         let valido = true;
-        if (!marca.value.trim()) { marcarInvalido(marca); valido = false; }
-        if (!tipo.value)         { marcarInvalido(tipo);  valido = false; }
-        if (!modelo.value.trim()) { marcarInvalido(modelo); valido = false; }
+        if (!nome.value.trim()) { nome.classList.add("is-invalid"); valido = false; }
+        if (!tipo.value)        { tipo.classList.add("is-invalid"); valido = false; }
+        if (!material.value)   { material.classList.add("is-invalid"); valido = false; }
 
         // o back-end exige volume_impressao, então os três eixos são obrigatórios
         const volume = {};
@@ -52,16 +50,16 @@
             volume[eixo] = numero;
         }
         if (volumeInvalido) {
-            caixaErro.textContent = "Informe os eixos X, Y e Z com números maiores que zero.";
-            caixaErro.classList.remove("d-none");
+            mostrarErro("Informe os eixos X, Y e Z com números maiores que zero.");
             valido = false;
         }
         if (!valido) return;
 
-        // o back-end recebe um único campo marca_modelo e pega o dono pelo token
+        // sem id do dono: o back-end pega pelo token
         const dados = {
-            marca_modelo: `${marca.value.trim()} ${modelo.value.trim()}`,
+            marca_modelo: nome.value.trim(),
             tecnologia: tipo.value,
+            material: material.value,
             volume_impressao: volume,
         };
 
@@ -78,15 +76,14 @@
                 return;
             }
 
-            caixaErro.textContent = mensagemDoBackend(resultado);
-            caixaErro.classList.remove("d-none");
+            mostrarErro(mensagemDoBackend(resultado));
             console.error("Erro ao criar impressora:", resultado.status, resultado.corpo);
         } finally {
             botao.disabled = false;
         }
     });
 
-    // ao fechar o modal, limpa os campos e os erros
+    // ao fechar o modal, limpa campos e erros
     modalEl.addEventListener("hidden.bs.modal", () => {
         form.reset();
         limparErros();

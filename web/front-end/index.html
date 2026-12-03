@@ -21,7 +21,6 @@
     <link rel="stylesheet" href="../front-end/assets/css/pages/login.css">
     <link rel="stylesheet" href="../front-end/assets/css/pages/usuario-empresa.css">
     <link rel="stylesheet" href="../front-end/assets/css/pages/sobre-nos.css">
-    <link rel="stylesheet" href="../front-end/assets/css/pages/suporte.css">
     <link rel="stylesheet" href="../front-end/assets/css/global/tabela-solicitacoes.css">
     <link rel="stylesheet" href="../front-end/assets/css/pages/perfil.css">
 
@@ -566,13 +565,6 @@
                                     <option value="EBM">EBM</option>
                                     <option value="SLM">SLM</option>
                                     <option value="MJF">MJF</option>
-                                    <option value="PLA">PLA</option>
-                                    <option value="ABS">ABS</option>
-                                    <option value="PETG">PETG</option>
-                                    <option value="NYLON">Nylon</option>
-                                    <option value="TPU">TPU</option>
-                                    <option value="PC">PC</option>
-                                    <option value="ASA">ASA</option>
                                 </select>
                                 <div class="invalid-feedback">Escolha o tipo.</div>
                             </div>
@@ -581,15 +573,6 @@
                                 <label for="campo-material" class="form-label">Material da Impressão</label>
                                 <select class="form-select hc-input" id="campo-material" required>
                                     <option value="" selected disabled>Material</option>
-                                    <option value="FDM">FDM</option>
-                                    <option value="SLA">SLA</option>
-                                    <option value="DLP">DLP</option>
-                                    <option value="SLS">SLS</option>
-                                    <option value="DLMS">DLMS</option>
-                                    <option value="Polyjet">Polyjet</option>
-                                    <option value="EBM">EBM</option>
-                                    <option value="SLM">SLM</option>
-                                    <option value="MJF">MJF</option>
                                     <option value="PLA">PLA</option>
                                     <option value="ABS">ABS</option>
                                     <option value="PETG">PETG</option>
@@ -598,7 +581,7 @@
                                     <option value="PC">PC</option>
                                     <option value="ASA">ASA</option>
                                 </select>
-                                <div class="invalid-feedback">Escolha o tipo.</div>
+                                <div class="invalid-feedback">Escolha o material.</div>
                             </div>
 
 
@@ -617,6 +600,10 @@
                                 </div>
                             </div>
 
+                            <div class="col-12">
+                                <div id="erro-impressora" class="alert alert-danger d-none mb-0"></div>
+                            </div>
+
                             <div class="col-12 text-end">
                                 <button type="submit" class="btn hc-btn py-2 px-4">
                                     <i class="bi bi-plus-lg"></i> Adicionar
@@ -628,34 +615,173 @@
             </div>
         </div>
 
-        <!-- modal de info da empresa -->
-        <div class="modal fade" id="modal-solicitacao-empresa" tabindex="-1"
-             aria-labelledby="titulo-modal-solicitacao" aria-hidden="true">
+        <div class="modal fade" id="modal-atualizar-impressora" tabindex="-1"
+             aria-labelledby="titulo-modal-atualizar-impressora" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered modal-lg">
                 <div class="modal-content hc-card border-0 rounded-4">
 
                     <div class="modal-header border-0 pb-0">
-                        <h2 class="hc-subtitulo modal-title fs-5" id="titulo-modal-solicitacao">Informações da solicitação</h2>
+                        <h2 class="hc-subtitulo modal-title fs-5" id="titulo-modal-atualizar-impressora">Atualize sua Impressora</h2>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
                     </div>
 
                     <div class="modal-body">
-                        <dl class="row mb-0">
-                            <dt class="col-sm-4">Número</dt><dd class="col-sm-8" id="detalhe-numero"></dd>
-                            <dt class="col-sm-4">Produto</dt><dd class="col-sm-8" id="detalhe-produto"></dd>
-                            <dt class="col-sm-4">Mandante</dt><dd class="col-sm-8" id="detalhe-mandante"></dd>
-                            <dt class="col-sm-4">Prioridade</dt><dd class="col-sm-8" id="detalhe-prioridade"></dd>
-                            <dt class="col-sm-4">Material</dt><dd class="col-sm-8" id="detalhe-material"></dd>
-                            <dt class="col-sm-4">Quantidade</dt><dd class="col-sm-8" id="detalhe-quantidade"></dd>
-                            <dt class="col-sm-4">Impressora</dt><dd class="col-sm-8" id="detalhe-impressora"></dd>
-                            <dt class="col-sm-4">Descrição</dt><dd class="col-sm-8" id="detalhe-descricao"></dd>
-                        </dl>
+                        <form id="form-atualizar-impressora" class="row g-3" novalidate>
+
+                            <div class="col-12 col-md-12">
+                                <label for="atualizar-marca" class="form-label">Nome da Impressora</label>
+                                <input type="text" class="form-control hc-input" id="atualizar-marca"
+                                       placeholder="Digite aqui..." required>
+                                <div class="invalid-feedback">Informe a marca.</div>
+                            </div>
+                            
+                            <div class="col-12 col-md-6">
+                                <label for="atualizar-tipo" class="form-label">Tecnologia da Impressão</label>
+                                <select class="form-select hc-input" id="atualizar-tipo" required>
+                                    <option value="" selected disabled>Tipo</option>
+                                    <option value="FDM">FDM</option>
+                                    <option value="SLA">SLA</option>
+                                    <option value="DLP">DLP</option>
+                                    <option value="SLS">SLS</option>
+                                    <option value="DLMS">DLMS</option>
+                                    <option value="Polyjet">Polyjet</option>
+                                    <option value="EBM">EBM</option>
+                                    <option value="SLM">SLM</option>
+                                    <option value="MJF">MJF</option>
+                                </select>
+                                <div class="invalid-feedback">Escolha o tipo.</div>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <label for="atualizar-material" class="form-label">Material da Impressão</label>
+                                <select class="form-select hc-input" id="atualizar-material" required>
+                                    <option value="" selected disabled>Material</option>
+                                    <option value="PLA">PLA</option>
+                                    <option value="ABS">ABS</option>
+                                    <option value="PETG">PETG</option>
+                                    <option value="NYLON">Nylon</option>
+                                    <option value="TPU">TPU</option>
+                                    <option value="PC">PC</option>
+                                    <option value="ASA">ASA</option>
+                                </select>
+                                <div class="invalid-feedback">Escolha o material.</div>
+                            </div>
+
+
+                            <div class="col-12 col-md-12">
+                                <label class="form-label">Volume da impressão: Eixos X, Y e Z</label>
+                                <div class="row g-2">
+                                    <div class="col-4">
+                                        <input type="number" class="form-control hc-input" id="atualizar-x" placeholder="Eixo X">
+                                    </div>
+                                    <div class="col-4">
+                                        <input type="number" class="form-control hc-input" id="atualizar-y" placeholder="Eixo Y">
+                                    </div>
+                                    <div class="col-4">
+                                        <input type="number" class="form-control hc-input" id="atualizar-z" placeholder="Eixo Z">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <div id="erro-atualizar-impressora" class="alert alert-danger d-none mb-0"></div>
+                            </div>
+
+                            <div class="col-12 text-end">
+                                <button type="submit" class="btn hc-btn py-2 px-4">
+                                    <i class="bi bi-arrow-repeat"></i> Atualizar
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- modal de info da empresa -->
+        <div class="modal " id="modal-solicitacao-empresa" tabindex="-1"
+            aria-labelledby="titulo-modal-info-solicitacao" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content hc-card border-0 rounded-4 p-3 p-md-4">
+
+                    <div class="modal-header border-0 p-0 mb-3">
+                        <h2 class="hc-subtitulo modal-title fs-4 fw-bold" id="titulo-modal-info-solicitacao">
+                            Informações da solicitação
+                        </h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
                     </div>
 
-                    <div class="modal-footer border-0">
-                        <button type="button" class="btn btn-outline-secondary d-none" id="btn-recusar-solicitacao">Recusar</button>
-                        <button type="button" class="btn hc-btn d-none" id="btn-aceitar-solicitacao">Aceitar Pedido</button>
-                        <button type="button" class="btn hc-btn d-none" id="btn-concluir-solicitacao">Concluir</button>
+                    <div class="modal-body p-0">
+                        <div class="row g-3">
+
+                            <!-- Número -->
+                            <div class="col-12 col-md-4">
+                                <label for="detalhe-numero" class="form-label fw-medium">Número da solicitação:</label>
+                                <input type="text" class="form-control hc-input text-center fw-semibold"
+                                    id="detalhe-numero" readonly>
+                            </div>
+
+                            <!-- Prioridade -->
+                            <div class="col-12 col-md-4">
+                                <label class="form-label fw-medium d-block">Prioridade da solicitação:</label>
+                                <div class="d-flex align-items-center" style="min-height: 54px;">
+                                    <span id="detalhe-prioridade" class="badge rounded-pill px-4 py-2 fs-6 fw-semibold text-white"
+                                        style="background-color: #9e1b1b; min-width: 130px;">
+                                        Alta
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Quantidade solicitada -->
+                            <div class="col-12 col-md-4">
+                                <label for="detalhe-quantidade" class="form-label fw-medium">Quantidade solicitada:</label>
+                                <input type="text" class="form-control hc-input text-center fw-semibold"
+                                    id="detalhe-quantidade" readonly>
+                            </div>
+
+                            <!-- Produto -->
+                            <div class="col-12 col-md-6">
+                                <label for="detalhe-produto" class="form-label fw-medium">Produto solicitado:</label>
+                                <input type="text" class="form-control hc-input" id="detalhe-produto" readonly>
+                            </div>
+
+                            <!-- Mandante -->
+                            <div class="col-12 col-md-6">
+                                <label for="detalhe-mandante" class="form-label fw-medium">Mandante:</label>
+                                <input type="text" class="form-control hc-input" id="detalhe-mandante" readonly>
+                            </div>
+
+                            <!-- Download do Arquivo -->
+                            <div class="col-12">
+                                <label class="form-label fw-medium">Arquivo anexado:</label>
+                                <div class="hc-input d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 py-2 px-3">
+                                    <span class="text-truncate fw-medium" id="detalhe-nome-arquivo">
+                                        <i class="bi bi-file-earmark-arrow-down me-1"></i> Nenhum arquivo
+                                    </span>
+                                    <a href="#" id="btn-baixar-arquivo" download class="btn btn-sm hc-btn px-3 py-2 text-nowrap">
+                                        <i class="bi bi-download me-1"></i> Baixar arquivo
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Descrição -->
+                            <div class="col-12">
+                                <label for="detalhe-descricao" class="form-label fw-medium">Descrição da solicitação:</label>
+                                <textarea class="form-control hc-input" id="detalhe-descricao" rows="3"
+                                        style="min-height: 90px;" readonly></textarea>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Botões de Ação -->
+                    <div class="modal-footer border-0 p-0 mt-4 d-flex justify-content-end gap-2">
+                        <button type="button" class="btn btn-outline-danger py-2 px-4 fw-semibold" id="btn-recusar-solicitacao">
+                            Recusar
+                        </button>
+                        <button type="button" class="btn hc-btn py-2 px-4 fw-semibold" id="btn-aceitar-solicitacao">
+                            Aceitar Pedido
+                        </button>
                     </div>
 
                 </div>
@@ -842,6 +968,8 @@
     <script src="../front-end/assets/js/api.js"></script>
     <script src="../front-end/assets/js/pages/login/cadastro.js"></script>
     <script src="../front-end/assets/js/pages/empresa/buscarMinhasImpressoras.js"></script>
+    <script src="../front-end/assets/js/pages/empresa/criarImpressora.js"></script>
+    <script src="../front-end/assets/js/pages/empresa/atualizarImpressora.js"></script>
     <script src="../front-end/assets/js/pages/aacd/realizarSolicitacao.js"></script>
     <script src="../front-end/assets/js/pages/login/login.js"></script>
     <script src="../front-end/assets/js/router.js"></script>

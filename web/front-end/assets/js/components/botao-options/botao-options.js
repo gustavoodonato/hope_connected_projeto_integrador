@@ -20,7 +20,7 @@ class BotaoOptions extends HTMLElement {
                     <li><hr class="dropdown-divider my-1"></li>
                     <li>
                         <button type="button" class="dropdown-item d-flex justify-content-between align-items-center py-2 rounded-2 btn-editar-impressora"
-                                data-bs-toggle="modal" data-bs-target="#modal-impressora">
+                                data-bs-toggle="modal" data-bs-target="#modal-atualizar-impressora">
                             <span>Editar Impressora</span>
                             <i class="bi bi-pencil fs-5"></i>
                         </button>
